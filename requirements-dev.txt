@@ -1,0 +1,7 @@
+# Dépendances légères pour les tests et la CI (sans torch : le modèle IA est remplacé par un faux)
+fastapi==0.165.0
+pandas==3.1.1
+numpy==2.5.5
+pydantic==2.14.4
+pytest
+httpx
