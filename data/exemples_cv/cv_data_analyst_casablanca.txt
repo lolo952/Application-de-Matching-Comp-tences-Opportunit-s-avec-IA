@@ -1,0 +1,22 @@
+Youssef El Amrani
+Analyste de données
+Casablanca, Maroc
+
+PROFIL
+Analyste de données avec 2 ans d'expérience en analyse et visualisation de données pour la finance et la vente. Je cherche un poste de data analyst en CDI ou en CDD à Casablanca.
+
+COMPÉTENCES
+SQL, Python, pandas, Excel, Power BI, Tableau, statistiques, analyse de données, machine learning, scikit-learn, ETL, reporting.
+
+EXPÉRIENCE PROFESSIONNELLE
+Data analyst, Banque Atlantique, Casablanca (2024 - aujourd'hui)
+Construction de tableaux de bord Power BI pour le suivi des ventes. Écriture de requêtes SQL et automatisation des rapports mensuels avec Python.
+
+Stagiaire analyste de données, Maroc Télécom Services, Casablanca (2023)
+Nettoyage de données, analyse de la satisfaction client et création de visualisations avec Tableau.
+
+FORMATION
+Master en data science, Université Hassan II, Casablanca (2023)
+
+LANGUES
+Arabe (langue maternelle), Français (courant), Anglais (courant)

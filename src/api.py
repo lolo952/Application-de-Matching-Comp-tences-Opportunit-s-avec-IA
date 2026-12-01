@@ -6,15 +6,28 @@ Interface : http://127.0.0.1:8000/   |   Documentation : http://127.0.0.1:8000/d
 """
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Optional
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from cv_parser import analyze_cv
 from engine import Engine
 
 state = {}
+
+# Résultats de l'évaluation (src/05_hybrid_eval.py) : 30 CV, 299 paires CV-offre notées de 0 à 2
+EVALUATION = {
+    "nb_cv": 30,
+    "nb_paires": 299,
+    "ndcg": {
+        "Score hybride (alpha 0,1)": 0.693,
+        "Similarité sémantique seule": 0.679,
+        "Compétences seules": 0.614,
+        "Classement aléatoire": 0.453,
+    },
+}
 
 
 @asynccontextmanager
@@ -46,6 +59,17 @@ class JobOut(BaseModel):
     score: float
     semantic_score: float
     common_skills: List[str]
+    missing_skills: List[str] = Field(default_factory=list)
+
+
+class CVTextIn(BaseModel):
+    text: str = Field(..., min_length=20, max_length=20000, examples=["Développeur web à Rabat. Python, SQL, React."])
+
+
+class CVAnalysis(BaseModel):
+    skills: List[str]
+    city: Optional[str]
+    experience: str
 
 
 @app.get("/", include_in_schema=False)
@@ -61,3 +85,28 @@ def health():
 @app.post("/match", response_model=List[JobOut])
 def match(cv: CVIn):
     return state["engine"].recommend(cv.model_dump(), k=cv.k)
+
+
+@app.post("/analyze-cv", response_model=CVAnalysis)
+def analyze(cv: CVTextIn):
+    """Détecte compétences, ville et expérience dans le texte d'un CV."""
+    return analyze_cv(cv.text)
+
+
+class StatsOut(BaseModel):
+    jobs: int
+    cities: Dict[str, int]
+    work_types: Dict[str, int]
+    evaluation: dict
+
+
+@app.get("/stats", response_model=StatsOut)
+def stats():
+    """Chiffres du tableau de bord : offres par ville et par contrat, qualité mesurée du classement."""
+    jobs = state["engine"].jobs
+    return {
+        "jobs": len(jobs),
+        "cities": {str(k): int(v) for k, v in jobs["city"].value_counts().items()},
+        "work_types": {str(k): int(v) for k, v in jobs["work_type"].value_counts().items()},
+        "evaluation": EVALUATION,
+    }
