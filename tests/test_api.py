@@ -56,3 +56,28 @@ def test_page_d_accueil(client):
     r = client.get("/")
     assert r.status_code == 200
     assert "html" in r.headers["content-type"]
+
+
+def test_analyze_cv(client):
+    texte = "Développeuse web à Tanger. Compétences : Python, SQL et React pour des projets web."
+    r = client.post("/analyze-cv", json={"text": texte})
+    assert r.status_code == 200
+    data = r.json()
+    assert {"python", "sql", "react"} <= set(data["skills"])
+    assert data["city"] == "Tangier"
+
+
+def test_analyze_cv_texte_trop_court(client):
+    assert client.post("/analyze-cv", json={"text": "court"}).status_code == 422
+
+
+def test_stats(client):
+    import pandas as pd
+
+    api.state["engine"].jobs = pd.DataFrame(
+        {"city": ["Rabat", "Rabat", "Fes"], "work_type": ["Full-Time", "Intern", "Full-Time"]})
+    d = client.get("/stats").json()
+    assert d["jobs"] == 3
+    assert d["cities"] == {"Rabat": 2, "Fes": 1}
+    assert d["work_types"] == {"Full-Time": 2, "Intern": 1}
+    assert d["evaluation"]["nb_cv"] == 30
