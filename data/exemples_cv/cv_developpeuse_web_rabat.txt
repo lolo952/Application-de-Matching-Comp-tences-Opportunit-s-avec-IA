@@ -1,0 +1,22 @@
+Salma Bennani
+Développeuse web full stack
+Rabat, Maroc
+
+PROFIL
+Développeuse web full stack avec 3 ans d'expérience dans la conception d'applications web et d'API. À la recherche d'un poste de développeuse en CDI à Rabat ou à Casablanca.
+
+COMPÉTENCES
+Python, JavaScript, TypeScript, React, Node.js, Django, FastAPI, HTML5, CSS3, Bootstrap, SQL, PostgreSQL, MySQL, Git, Docker, API REST.
+
+EXPÉRIENCE PROFESSIONNELLE
+Développeuse full stack, Atlas Digital, Rabat (2023 - aujourd'hui)
+Développement d'une plateforme de gestion de commandes avec React et une API Django REST. Mise en place de tests automatisés et d'un déploiement avec Docker.
+
+Développeuse web junior, WebMaroc, Rabat (2022 - 2023)
+Création de sites vitrines avec HTML, CSS, JavaScript et Bootstrap. Intégration de maquettes et maintenance des bases de données MySQL.
+
+FORMATION
+Licence en informatique, Université Mohammed V, Rabat (2022)
+
+LANGUES
+Arabe (langue maternelle), Français (courant), Anglais (intermédiaire)

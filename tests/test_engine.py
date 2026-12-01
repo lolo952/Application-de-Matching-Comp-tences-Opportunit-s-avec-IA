@@ -41,6 +41,8 @@ def test_competences_communes_et_score():
     assert res[0]["common_skills"] == ["python", "sql"]
     assert res[0]["score"] > res[1]["score"]
     assert res[1]["common_skills"] == []
+    assert res[0]["missing_skills"] == []
+    assert res[1]["missing_skills"] == ["java"]
 
 
 def test_k_limite_le_nombre_de_resultats():
