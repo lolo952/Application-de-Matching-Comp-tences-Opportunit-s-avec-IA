@@ -3,268 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JobMatch : offres d'emploi selon votre CV</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22%3E%3Cdefs%3E%3CclipPath id=%22c%22%3E%3Crect x=%222%22 y=%229%22 width=%2226%22 height=%2228%22 rx=%228%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect x=%222%22 y=%229%22 width=%2226%22 height=%2228%22 rx=%228%22 fill=%22%236a5cff%22/%3E%3Crect x=%2216%22 y=%227%22 width=%2226%22 height=%2228%22 rx=%228%22 fill=%22%23f4b942%22/%3E%3Crect x=%2216%22 y=%227%22 width=%2226%22 height=%2228%22 rx=%228%22 fill=%22%23ffffff%22 clip-path=%22url%28%23c%29%22/%3E%3C/svg%3E">
+<title>JobMatch · CV et offres d'emploi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236c5ce7'/%3E%3Cpath d='M14 21l-2-5-5-2 5-2 2-5 2 5 5 2-5 2z' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --nuit: #0b0f2e; --surface: #131846; --surface2: #1c2260; --ligne: #2b3280;
-    --texte: #eceeff; --muted: #a3abdc; --majorelle: #6a5cff; --safran: #f4b942; --corail: #ff7a59;
-    --serif: Georgia, "Times New Roman", serif; --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body { font-family: var(--sans); margin: 0; color: var(--texte); padding: 18px; min-height: 100vh;
-    background-color: var(--nuit);
-    background-image:
-      radial-gradient(900px 500px at 85% -10%, rgba(106,92,255,.35), transparent 60%),
-      radial-gradient(700px 500px at -10% 110%, rgba(244,185,66,.12), transparent 60%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23f4b942' stroke-opacity='.09' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3C/g%3E%3C/svg%3E"); }
-  h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; margin: 0 0 16px; letter-spacing: -.01em; }
-  h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; color: var(--texte); }
-  .shell { display: flex; max-width: 1320px; min-height: calc(100vh - 36px); margin: 0 auto; border: 1px solid var(--ligne); border-radius: 26px; overflow: hidden; background: rgba(11,15,46,.72); backdrop-filter: blur(6px); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
-  aside { width: 240px; background: rgba(19,24,70,.8); border-right: 1px solid var(--ligne); padding: 24px 16px; flex-shrink: 0; display: flex; flex-direction: column; }
-  .brand { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; }
-  .logo { width: 50px; height: 50px; flex-shrink: 0; }
-  aside h1 { font-family: var(--serif); font-size: 1.45rem; line-height: 1.1; letter-spacing: -.01em; margin: 0 0 2px; color: #fff; }
-  aside .sub { font-size: .76rem; color: var(--muted); margin: 0; }
-  nav { flex: 1; }
-  nav button { display: block; width: 100%; text-align: left; background: transparent; color: var(--muted); border: 0; border-radius: 10px; padding: 11px 12px; margin-bottom: 4px; font: inherit; font-size: .93rem; cursor: pointer; transition: background .15s, color .15s; }
-  nav button:hover { background: rgba(106,92,255,.15); color: #fff; }
-  nav button.active { background: var(--majorelle); color: #fff; font-weight: 600; }
-  nav .badge { float: right; margin-left: 6px; background: rgba(255,255,255,.16); color: #fff; border-radius: 10px; padding: 0 8px; font-size: .78rem; }
-  aside .bottom { margin-top: 16px; }
-  aside details { font-size: .8rem; color: var(--muted); line-height: 1.55; }
-  aside summary { list-style: none; cursor: pointer; text-align: center; border-radius: 22px; padding: 10px 12px; border: 1px solid var(--ligne); color: var(--texte); margin-bottom: 8px; }
-  aside summary::-webkit-details-marker { display: none; }
-  aside .newbtn { display: block; width: 100%; margin-top: 10px; background: var(--safran); color: #1a1405; border: 0; border-radius: 22px; padding: 11px 12px; font: inherit; font-weight: 700; cursor: pointer; }
-  main { flex: 1; padding: 28px 32px 56px; min-width: 0; }
+:root{
+  --bg:#0a0d29; --side:#0c1032; --surface:#11163d; --surface2:#171c48; --line:rgba(255,255,255,.08);
+  --txt:#f2f3ff; --muted:#9aa1cf; --violet:#6c5ce7; --lav:#a99bff; --gold:#f4b942; --green:#4fd1a5; --orange:#ff9d6c; --red:#ff7a8a;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:15px;line-height:1.5;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(108,92,231,.18),transparent 60%)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-  .hero { position: relative; overflow: hidden; border: 1px solid var(--ligne); border-radius: 20px; padding: 30px 32px; margin-bottom: 22px;
-    background: linear-gradient(120deg, #2a2096 0%, #4a3df0 55%, #6a5cff 100%); }
-  .hero h2 { font-size: 2.1rem; line-height: 1.15; max-width: 520px; margin: 0 0 10px; color: #fff; }
-  .hero p { margin: 0 0 20px; max-width: 480px; color: #dcd9ff; line-height: 1.5; }
-  .hero svg { position: absolute; right: -30px; top: -30px; width: 280px; height: 280px; opacity: .9; }
-  .btn { background: var(--majorelle); color: #fff; border: 0; border-radius: 22px; padding: 11px 24px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 14px; transition: filter .15s; }
-  .btn:hover { filter: brightness(1.12); }
-  .btn.gold { background: var(--safran); color: #1a1405; margin-top: 0; }
-  .btn.secondary { background: var(--surface2); border: 1px solid var(--ligne); }
-  .btn.dark { background: var(--safran); color: #1a1405; margin-top: 0; padding: 8px 18px; }
-  .btn:disabled { opacity: .55; cursor: wait; }
-  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--safran); outline-offset: 2px; }
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:32px 36px 28px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:46px}
+.mark{width:60px;height:60px;border-radius:16px;background:var(--violet);display:grid;place-items:center;box-shadow:0 8px 28px rgba(108,92,231,.45);color:#fff}
+.mark svg.i{width:30px;height:30px}
+.brand h1{font-family:var(--serif);font-weight:500;font-size:38px;margin:0;letter-spacing:-.5px}
+.brand h1 em{font-style:normal;color:var(--lav)}.brand h1 b{color:var(--gold);font-weight:600}
+.navlabel{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+nav{display:flex;flex-direction:column;gap:8px}
+nav button{display:flex;align-items:center;gap:14px;padding:15px 18px;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer;text-align:left;font-size:17px}
+nav button:hover{background:rgba(255,255,255,.04);color:var(--txt)}
+nav button.active{background:rgba(108,92,231,.28);color:#c9c0ff}
+nav .badge{margin-left:auto;background:rgba(255,255,255,.09);border-radius:99px;padding:1px 9px;font-size:12px;color:var(--txt)}
+nav button.active::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--lav)}
+nav button.active .badge{display:none}
+.aside-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:26px}
+.aside-foot .where{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.aside-foot .where svg{color:var(--gold)}
+.aside-foot p{margin:8px 0 22px;color:var(--muted);font-size:14px}
+.me{display:flex;gap:12px;align-items:center}
+.me .av{width:46px;height:46px;border-radius:50%;background:rgba(108,92,231,.3);display:grid;place-items:center;color:var(--lav)}
+.me b{display:block;font-size:16px}.me span{font-size:13px;color:var(--muted)}
 
-  .sectitle { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; margin: 8px 0 12px; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ligne); border-radius: 16px; background: rgba(19,24,70,.6); margin-bottom: 22px; overflow: hidden; }
-  .kpi { padding: 18px 22px; border-right: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
-  .kpi:nth-child(3n) { border-right: 0; }
-  .kpi:nth-last-child(-n+3) { border-bottom: 0; }
-  .kpi b, .stat b { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1.1; color: #fff; }
-  .kpi span, .stat span { font-size: .84rem; color: var(--muted); }
-  .kpi.hot b { color: var(--safran); }
+main{min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 60px;height:110px;border-bottom:1px solid var(--line)}
+.crumb{color:var(--muted);font-size:18px;display:flex;gap:16px;align-items:center}.crumb b{color:var(--txt);font-weight:500}
+.pill{border:1px solid var(--line);border-radius:99px;padding:10px 22px;font-size:14px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green)}.pill i.off{background:var(--red)}
+.content{padding:50px 60px 40px;max-width:1500px}
 
-  .panel { background: rgba(19,24,70,.72); border: 1px solid var(--ligne); border-radius: 16px; padding: 18px 22px; margin-bottom: 18px; }
-  .two { display: grid; grid-template-columns: 1fr 1.7fr; gap: 18px; margin-bottom: 18px; }
-  .two .panel { margin-bottom: 0; }
-  .panelhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-  .panelhead h3 { margin: 0; }
+.eyebrow{display:flex;align-items:center;gap:16px;color:var(--gold);font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px}
+.hero h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,76px);line-height:1.05;margin:0 0 22px;letter-spacing:-.5px;max-width:14em}
+.hero h2 span{color:var(--lav)}
+.hero p{margin:0;color:var(--muted);font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line);background:transparent;border-radius:12px;padding:16px 26px;cursor:pointer;font-weight:600;font-size:16px;color:var(--txt);white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.05)}
+.btn.primary{background:var(--violet);border-color:var(--violet);box-shadow:0 10px 30px rgba(108,92,231,.35)}
+.btn.primary:hover{background:#7a6cf0}
+.btn.block{width:100%;justify-content:space-between}
+.btn:disabled{opacity:.6;cursor:wait}
 
-  label { display: block; font-weight: 600; margin: 14px 0 5px; font-size: .9rem; }
-  input[type=text], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--ligne); border-radius: 10px; font: inherit; background: var(--nuit); color: var(--texte); }
-  input::placeholder, textarea::placeholder { color: #6f78b8; }
-  input[type=file] { color: var(--muted); }
-  textarea { min-height: 70px; resize: vertical; }
-  #cvtext { min-height: 150px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .checks label { display: inline-block; font-weight: 400; margin: 6px 16px 0 0; }
-  input[type=checkbox] { accent-color: var(--safran); }
-  .msg { color: var(--muted); margin: 10px 0 0; }
-  .err { color: #ff9b8a; margin: 10px 0 0; }
-  .ok { color: #7ee0b8; margin: 10px 0 0; }
-  .tag { display: inline-block; background: #2a3190; color: #d7dbff; border-radius: 12px; padding: 2px 10px; margin: 4px 6px 0 0; font-size: .8rem; }
-  .tag.miss { background: #4a3a12; color: var(--safran); }
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:56px}
+.kpi{display:flex;gap:16px;align-items:center;padding:26px 18px 26px 0;min-width:0}
+.kpi+.kpi{border-left:1px solid var(--line);padding-left:24px}
+.kpi .sq{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:rgba(108,92,231,.18);color:var(--lav);flex:none}
+.kpi .sq.g{background:rgba(244,185,66,.14);color:var(--gold)}.kpi .sq.v{background:rgba(79,209,165,.14);color:var(--green)}
+.kpi .l{color:var(--muted);font-size:15px}
+.kpi .v{display:flex;align-items:baseline;gap:12px}.kpi .v b{font-size:34px;white-space:nowrap;font-weight:700;line-height:1.1}.kpi .v small{color:var(--muted);font-size:13px}
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--ligne); border-radius: 16px; background: rgba(19,24,70,.6); margin-bottom: 18px; overflow: hidden; }
-  .stat { padding: 14px 20px; border-right: 1px solid var(--ligne); }
-  .stat:last-child { border-right: 0; }
-  .stat b { font-size: 1.6rem; }
-  .filters { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-  .filters label { margin-top: 0; }
+.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr);gap:48px;align-items:start}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.sech h3{font-family:var(--serif);font-weight:500;font-size:32px;margin:0;line-height:1.15}
+.sech span{color:var(--muted);font-size:14px;white-space:nowrap;margin-left:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.cardhead{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.cardhead .ic{width:60px;height:60px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;color:var(--lav);border:1px solid var(--line)}
+.cardhead b{font-size:20px;display:block}.cardhead span{color:var(--muted);font-size:15px}
+.drop{display:block;border:1px dashed rgba(255,255,255,.2);border-radius:12px;padding:30px 20px;text-align:center;cursor:pointer;background:rgba(255,255,255,.02);transition:.15s}
+.drop:hover,.drop.over{border-color:var(--lav);background:rgba(108,92,231,.1)}
+.drop svg{color:var(--muted);margin-bottom:6px}.drop b{display:block;font-size:17px}.drop small{color:var(--muted)}
+.drop input{display:none}
+.or{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:14px;margin:26px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+textarea,input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt)}
+textarea{min-height:190px;resize:vertical}
+textarea::placeholder,input::placeholder{color:#6d749f}
+select option{background:var(--surface);color:var(--txt)}
+.privacy{display:flex;gap:10px;justify-content:center;align-items:center;color:var(--muted);font-size:14px;margin-top:20px}
+.privacy svg{width:16px;height:16px}
+.samples{margin-top:26px;color:var(--muted);font-size:15px}
+.samples div{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.chip{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 18px;cursor:pointer;color:var(--txt);font-size:14px}
+.chip:hover{border-color:var(--lav)}.chip svg{width:16px;height:16px}
 
-  .tablewrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: .8rem; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--ligne); }
-  td { padding: 12px; border-bottom: 1px solid rgba(43,50,128,.6); vertical-align: top; font-size: .92rem; }
-  tbody tr:hover, table tr:hover td { background: rgba(106,92,255,.07); }
-  td.star { width: 34px; text-align: center; cursor: pointer; font-size: 1.25rem; color: var(--safran); user-select: none; }
-  .titre { font-weight: 600; color: #fff; }
-  .role { color: var(--muted); font-size: .85rem; }
-  .bar { height: 7px; background: var(--surface2); border-radius: 4px; width: 92px; margin-top: 5px; }
-  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--safran), var(--corail)); border-radius: 4px; }
-  .pct { font-weight: 700; color: var(--safran); }
-  a.det { white-space: nowrap; color: #b9b1ff; cursor: pointer; font-size: .85rem; text-decoration: underline; }
-  tr.detail td { background: rgba(106,92,255,.1); font-size: .88rem; line-height: 1.6; }
-  .vide { padding: 26px; text-align: center; color: var(--muted); border: 1px dashed var(--ligne); border-radius: 14px; }
+.invite{border-left:3px solid var(--gold);background:rgba(244,185,66,.07);padding:20px 24px;display:flex;gap:16px;align-items:center;color:var(--muted);margin-bottom:22px}
+.invite svg{color:var(--gold)}
+.offers{display:flex;flex-direction:column;gap:22px}
+.offer{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 30px}
+.offer:hover{border-color:rgba(169,155,255,.35)}
+.otop{display:flex;gap:18px;align-items:center}
+.av2{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.av2.a0{background:rgba(108,92,231,.25);color:#b9afff}.av2.a1{background:rgba(244,185,66,.16);color:var(--gold)}.av2.a2{background:rgba(79,209,165,.16);color:var(--green)}.av2.a3{background:rgba(255,157,108,.16);color:var(--orange)}
+.offer .role{color:var(--muted);font-size:15px}
+.offer h4{margin:2px 0 0;font-size:22px;font-weight:700}
+.ometa{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:20px 0 16px;color:var(--muted);font-size:15px}
+.ometa span{display:inline-flex;gap:8px;align-items:center}.ometa svg{width:17px;height:17px}
+.ometa .sc{color:var(--gold);font-weight:700;font-size:17px}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:5px 13px;font-size:13px;margin:0 8px 8px 0}
+.tag.miss{background:rgba(255,157,108,.1);border-color:rgba(255,157,108,.3);color:var(--orange)}
+.tag.good{background:rgba(79,209,165,.1);border-color:rgba(79,209,165,.3);color:var(--green)}
+.ofoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px;margin-top:10px;gap:16px;flex-wrap:wrap}
+.bar{width:150px;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--gold))}
+.ofoot .cmp{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:14px}
+.ofoot .acts{display:flex;gap:22px;align-items:center}
+.link{background:none;border:0;color:#b9afff;font-weight:600;cursor:pointer;display:inline-flex;gap:10px;align-items:center;font-size:15px;padding:0}
+.star{background:none;border:0;cursor:pointer;color:var(--muted);padding:0;display:grid}.star.on{color:var(--gold)}.star.on svg{fill:var(--gold)}
+.why{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:12px;font-size:14.5px}
+.why .h{color:var(--muted)}
+.vide{padding:34px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.msg{color:var(--muted)}.err{color:var(--red);margin:10px 0 0}.ok{color:var(--green);margin:10px 0 0}
+#analysis p,#searchmsg p{margin:12px 0 0}
 
-  .donutwrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-  .legend { font-size: .85rem; line-height: 1.75; color: var(--texte); }
-  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
-  .evrow { margin: 12px 0; font-size: .9rem; }
-  .evbar { height: 12px; background: var(--surface2); border-radius: 6px; margin-top: 4px; }
-  .evbar i { display: block; height: 100%; border-radius: 6px; background: #6b74c0; }
-  .evbar i.best { background: linear-gradient(90deg, var(--safran), var(--corail)); }
+h2.page{font-family:var(--serif);font-weight:400;font-size:52px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 30px;font-size:17px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form label.l{display:block;margin:20px 0 8px;color:var(--muted);font-size:14px}
+.checks{display:flex;gap:12px;flex-wrap:wrap}
+.checks label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--bg)}
+.checks input{accent-color:var(--violet);width:17px;height:17px}
+.detected{margin-bottom:24px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;margin-bottom:28px}
+.filters label{display:block;margin-bottom:8px;color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;margin-top:56px}
+.donutwrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.legend{font-size:14px;color:var(--muted);display:grid;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px}
+.evrow{margin:12px 0}.evbar{height:10px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-top:6px}
+.evbar i{display:block;height:100%;background:var(--surface2);border:0;background:#4a52a0}.evbar i.best{background:linear-gradient(90deg,var(--violet),var(--gold))}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:10px}
 
-  @media (max-width: 900px) {
-    .shell { flex-direction: column; border-radius: 16px; }
-    aside { width: 100%; padding: 14px; border-right: 0; border-bottom: 1px solid var(--ligne); }
-    aside .bottom { display: none; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
-    nav button { width: auto; margin: 0; }
-    .two, .filters { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .kpi, .kpi:nth-child(3n) { border-right: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
-    .hero svg { opacity: .35; }
-    main { padding: 20px 16px 40px; }
-  }
-  @media (max-width: 520px) { .row, .stats, .kpis { grid-template-columns: 1fr; } .hero h2 { font-size: 1.6rem; } }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media(max-width:1250px){.cols,.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-left:0;padding-left:0}.kpi{border-bottom:1px solid var(--line)}}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding:18px 20px;flex-direction:column}
+  .brand{margin-bottom:18px}.mark{width:46px;height:46px}.brand h1{font-size:30px}
+  nav{flex-direction:row;overflow-x:auto}nav button{padding:11px 14px;font-size:15px;white-space:nowrap}nav button.active::after{display:none}
+  .navlabel,.aside-foot{display:none}
+  .top{padding:0 20px;height:70px}.content{padding:30px 20px}
+  .hero{flex-direction:column;align-items:flex-start}
+  .kpis{grid-template-columns:1fr}.kpi,.kpi+.kpi{border-left:0;padding-left:0}
+  .filters,.form .row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside>
-  <div class="brand"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><defs><clipPath id="lc"><rect x="2" y="9" width="26" height="28" rx="8"/></clipPath></defs><rect x="2" y="9" width="26" height="28" rx="8" fill="#6a5cff"/><rect x="16" y="7" width="26" height="28" rx="8" fill="#f4b942"/><rect x="16" y="7" width="26" height="28" rx="8" fill="#ffffff" clip-path="url(#lc)"/></svg><div><h1>JobMatch</h1><p class="sub">CV et offres d'emploi</p></div></div>
+  <div class="brand">
+    <div class="mark"><svg class="i" viewBox="0 0 24 24" data-ic="spark"></svg></div>
+    <h1>Job<em>Match</em><b>.</b></h1>
+  </div>
+  <p class="navlabel">Espace candidat</p>
   <nav>
-    <button data-view="dash" class="active">Tableau de bord</button>
-    <button data-view="cv">1. Mon CV</button>
-    <button data-view="results">2. Offres proposées <span class="badge" id="nb-results">0</span></button>
-    <button data-view="favs">3. Mes favoris <span class="badge" id="nb-favs">0</span></button>
+    <button data-view="dash" class="active"><svg class="i" viewBox="0 0 24 24" data-ic="grid"></svg>Vue d'ensemble</button>
+    <button data-view="cv"><svg class="i" viewBox="0 0 24 24" data-ic="file"></svg>Mon CV</button>
+    <button data-view="results"><svg class="i" viewBox="0 0 24 24" data-ic="brief"></svg>Offres d'emploi <span class="badge" id="nb-results">0</span></button>
+    <button data-view="favs"><svg class="i" viewBox="0 0 24 24" data-ic="star"></svg>Favoris <span class="badge" id="nb-favs">0</span></button>
   </nav>
-  <div class="bottom">
-    <details>
-      <summary>FAQ</summary>
-      Votre CV est comparé à chaque offre par un modèle d'IA multilingue (sens du texte) et par les compétences en commun. Les offres sont filtrées par ville et par contrat, puis classées.
-    </details>
-    <button type="button" class="newbtn" id="newsearch">Nouvelle recherche</button>
+  <div class="aside-foot">
+    <div class="where"><svg class="i" viewBox="0 0 24 24" data-ic="pin"></svg>Votre carrière au Maroc</div>
+    <p>Casablanca, Rabat, Tanger et au-delà.</p>
+    <div class="me"><div class="av"><svg class="i" viewBox="0 0 24 24" data-ic="compass"></svg></div><div><b>Espace personnel</b><span>Votre prochaine opportunité</span></div></div>
   </div>
 </aside>
 
 <main>
-  <!-- ===== Tableau de bord ===== -->
+  <div class="top">
+    <div class="crumb">Mon espace <svg class="i" viewBox="0 0 24 24" data-ic="chev"></svg> <b id="crumb">Vue d'ensemble</b></div>
+    <div class="pill"><i id="apidot" class="off"></i><span id="apitxt">API : vérification…</span></div>
+  </div>
+  <div class="content">
+
+  <!-- ===== Vue d'ensemble ===== -->
   <section id="view-dash">
+    <div class="eyebrow">De nouvelles perspectives</div>
     <div class="hero">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f4b942" stroke-width="2"><rect x="45" y="45" width="110" height="110"/><rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="46" stroke-opacity=".5"/></g></svg>
-      <h2>Trouvez les offres qui vous ressemblent</h2>
-      <p>Importez votre CV : l'application repère vos compétences, compare votre profil à chaque offre et classe les plus proches.</p>
-      <button type="button" class="btn gold" id="hero-cta">Importer mon CV</button>
+      <div>
+        <h2>Votre prochain chapitre <span>commence ici.</span></h2>
+        <p>Vos compétences méritent la bonne opportunité.</p>
+      </div>
+      <button type="button" class="btn" id="hero-cta"><svg class="i" viewBox="0 0 24 24" data-ic="upload"></svg>Mon CV<svg class="i" viewBox="0 0 24 24" data-ic="down"></svg></button>
     </div>
-    <div class="sectitle">Chiffres clés</div>
+
     <div class="kpis" id="dash-cards"></div>
-    <div class="sectitle">Offres</div>
-    <div class="two">
-      <div class="panel"><div class="panelhead"><h3>Offres par ville</h3></div><div class="donutwrap" id="donut"></div></div>
-      <div class="panel">
-        <div class="panelhead"><h3>Détails des dernières offres proposées</h3>
-          <button type="button" class="btn dark" id="dash-full">Voir la liste complète ›</button></div>
-        <div class="tablewrap" id="dash-last"></div>
+
+    <div class="cols">
+      <div>
+        <div class="sech"><h3>Votre profil</h3><span>01 / CV</span></div>
+        <div class="card">
+          <div class="cardhead"><div class="ic"><svg class="i" viewBox="0 0 24 24" data-ic="file"></svg></div><div><b>Votre CV, votre potentiel</b><span>Compétences · Expériences · Ambitions</span></div></div>
+          <label class="drop" id="drop" for="file"><svg class="i" viewBox="0 0 24 24" data-ic="upload"></svg><b>Importer mon CV</b><small>Fichier texte .txt ou .md</small>
+            <input type="file" id="file" accept=".txt,.md,text/plain"></label>
+          <div class="or">ou votre texte</div>
+          <textarea id="cvtext" placeholder="Votre métier, vos compétences et vos expériences…"></textarea>
+          <div style="margin-top:22px"><button id="analyze" type="button" class="btn primary block"><span style="display:inline-flex;gap:12px;align-items:center"><svg class="i" viewBox="0 0 24 24" data-ic="spark"></svg>Analyser mon CV</span><svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+          <div id="analysis"></div>
+          <div class="privacy"><svg class="i" viewBox="0 0 24 24" data-ic="shield"></svg>Votre CV n'est envoyé qu'à l'API de ce projet, sur votre machine.</div>
+        </div>
+        <div class="samples">Un profil exemple
+          <div><button type="button" class="chip" data-sample="web">Développeuse web <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="data">Data analyst <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sech"><h3>Les opportunités à explorer</h3><span id="dash-sub">Au Maroc</span></div>
+        <div id="dash-last"></div>
+        <div style="margin-top:22px" id="dash-more" hidden><button type="button" class="btn" id="dash-full">Voir la liste complète<svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
       </div>
     </div>
-    <div class="panel"><h3>Qualité du classement (NDCG@5)</h3><div id="evalbars"></div>
-      <p class="msg" id="evalnote"></p></div>
+
+    <div class="two">
+      <div class="card"><div class="sech" style="margin-bottom:16px"><h3 style="font-size:28px">Offres par ville</h3></div><div class="donutwrap" id="donut"></div></div>
+      <div class="card"><div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Qualité du classement</h3><span>NDCG@5</span></div><div id="evalbars"></div><p class="msg" id="evalnote"></p></div>
+    </div>
   </section>
 
-  <!-- ===== Vue 1 : CV ===== -->
+  <!-- ===== Mon CV (profil à vérifier) ===== -->
   <section id="view-cv" hidden>
-    <h2>Mon CV</h2>
-    <div class="panel">
-      <h3>1. Importer le CV</h3>
-      <label for="file">Fichier texte (.txt) ou texte collé ci-dessous</label>
-      <input type="file" id="file" accept=".txt,.md,text/plain">
-      <textarea id="cvtext" placeholder="Collez ici le texte de votre CV (compétences, expérience, ville…)"></textarea>
-      <button id="analyze" type="button" class="btn secondary">Analyser le CV</button>
-      <div id="analysis"></div>
-    </div>
-
-    <form id="f" class="panel">
-      <h3>2. Vérifier le profil et chercher</h3>
-      <label for="skills">Compétences *</label>
+    <h2 class="page">Mon profil</h2>
+    <p class="lead">Vérifiez ce que l'application a compris de votre CV, corrigez si besoin, puis lancez la recherche.</p>
+    <div class="detected" id="detected"></div>
+    <form id="f" class="card form">
+      <label class="l" for="skills" style="margin-top:0">Compétences *</label>
       <input type="text" id="skills" required placeholder="python, sql, react">
-
-      <label for="experience">Expérience</label>
-      <textarea id="experience" placeholder="Développeur web, 2 ans"></textarea>
-
+      <label class="l" for="experience">Expérience</label>
+      <textarea id="experience" style="min-height:110px" placeholder="Développeur web, 2 ans"></textarea>
       <div class="row">
-        <div>
-          <label for="desired">Domaine recherché</label>
-          <input type="text" id="desired" placeholder="Informatique">
-        </div>
-        <div>
-          <label for="k">Nombre d'offres</label>
-          <select id="k"><option>5</option><option selected>10</option><option>20</option></select>
-        </div>
+        <div><label class="l" for="desired">Domaine recherché</label><input type="text" id="desired" placeholder="Informatique"></div>
+        <div><label class="l" for="k">Nombre d'offres</label><select id="k"><option>5</option><option selected>10</option><option>20</option></select></div>
       </div>
-
       <div class="row">
-        <div>
-          <label for="city">Ville *</label>
-          <input type="text" id="city" required list="cities" placeholder="Rabat">
-          <datalist id="cities">
-            <option value="Casablanca"><option value="Rabat"><option value="Tangier">
-            <option value="Marrakech"><option value="Agadir"><option value="Fes">
-            <option value="Oujda"><option value="Kenitra"><option value="Tetouan"><option value="Nador">
-          </datalist>
-        </div>
-        <div>
-          <label for="mobility">Mobilité (autres villes, séparées par des virgules)</label>
-          <input type="text" id="mobility" placeholder="Tangier, Casablanca">
-        </div>
+        <div><label class="l" for="city">Ville *</label><input type="text" id="city" required list="cities" placeholder="Rabat">
+          <datalist id="cities"><option value="Casablanca"><option value="Rabat"><option value="Tangier"><option value="Marrakech"><option value="Agadir"><option value="Fes"><option value="Oujda"><option value="Kenitra"><option value="Tetouan"><option value="Nador"></datalist></div>
+        <div><label class="l" for="mobility">Mobilité (autres villes, séparées par des virgules)</label><input type="text" id="mobility" placeholder="Tangier, Casablanca"></div>
       </div>
-
-      <label>Contrats recherchés *</label>
+      <label class="l">Contrats recherchés *</label>
       <div class="checks" id="contracts">
         <label><input type="checkbox" value="CDI" checked> CDI</label>
         <label><input type="checkbox" value="CDD" checked> CDD</label>
         <label><input type="checkbox" value="Freelance"> Freelance</label>
         <label><input type="checkbox" value="Stage"> Stage</label>
       </div>
-
-      <button id="go" type="submit" class="btn">Trouver des offres</button>
+      <div style="margin-top:28px;max-width:360px"><button id="go" type="submit" class="btn primary block"><span>Trouver mes offres</span><svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
       <div id="searchmsg"></div>
     </form>
   </section>
 
-  <!-- ===== Vue 2 : résultats ===== -->
+  <!-- ===== Offres d'emploi ===== -->
   <section id="view-results" hidden>
-    <h2>Offres proposées</h2>
+    <h2 class="page">Offres d'emploi</h2>
+    <p class="lead" id="results-lead">Les offres les plus proches de votre CV.</p>
     <div id="results-empty" class="vide">Aucune recherche pour l'instant. Importez votre CV, puis lancez la recherche.</div>
     <div id="results-box" hidden>
-      <div class="stats">
-        <div class="stat"><b id="st-n">0</b><span>offres trouvées</span></div>
-        <div class="stat"><b id="st-best">0 %</b><span>meilleur score</span></div>
-        <div class="stat"><b id="st-skills">0</b><span>compétences détectées</span></div>
-        <div class="stat"><b id="st-show">0</b><span>offres affichées</span></div>
-      </div>
       <div class="filters">
         <div><label for="q">Rechercher (poste, rôle, compétence)</label><input type="text" id="q" placeholder="ex : developer"></div>
         <div><label for="fcity">Ville</label><select id="fcity"></select></div>
         <div><label for="fcontract">Type de contrat</label><select id="fcontract"></select></div>
-        <div><label for="sort">Trier par</label>
-          <select id="sort"><option value="score">Score final</option><option value="semantic_score">Proximité de sens</option><option value="common">Compétences communes</option></select></div>
+        <div><label for="sort">Trier par</label><select id="sort"><option value="score">Score final</option><option value="semantic_score">Proximité de sens</option><option value="common">Compétences communes</option></select></div>
       </div>
-      <div class="tablewrap" id="table-results"></div>
+      <div class="offers" id="table-results"></div>
     </div>
   </section>
 
-  <!-- ===== Vue 3 : favoris ===== -->
+  <!-- ===== Favoris ===== -->
   <section id="view-favs" hidden>
-    <h2>Mes favoris</h2>
-    <p class="msg">Cliquez sur l'étoile d'une offre pour la garder ici (enregistré dans ce navigateur).</p>
-    <div class="tablewrap" id="table-favs"></div>
+    <h2 class="page">Mes favoris</h2>
+    <p class="lead">Cliquez sur l'étoile d'une offre pour la garder ici (enregistré dans ce navigateur).</p>
+    <div class="offers" id="table-favs"></div>
   </section>
+
+  <footer><span>JobMatch · Votre carrière, en perspective.</span><span>Projet PFA n°29 · Matching compétences-opportunités</span></footer>
+  </div>
 </main>
 </div>
-
 <script>
 const $ = (id) => document.getElementById(id);
-
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -272,102 +299,139 @@ function el(tag, cls, text) {
   return e;
 }
 
-const state = { jobs: [], nbSkills: 0, favs: loadFavs() };
+// ---------- Icônes ----------
+const ICONS = {
+  spark: '<path d="M9.9 15.5A2 2 0 0 0 8.5 14l-6.1-1.6a.5.5 0 0 1 0-1L8.5 9.9A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+  brief: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  star: '<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>',
+  down: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+};
+function icon(name, cls) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "i" + (cls ? " " + cls : ""));
+  s.innerHTML = ICONS[name];   // contenu fixe défini ci-dessus, jamais des données de l'API
+  return s;
+}
+document.querySelectorAll("svg[data-ic]").forEach((s) => { s.innerHTML = ICONS[s.dataset.ic]; });
 
-function loadFavs() {
-  try { return JSON.parse(localStorage.getItem("favs") || "{}"); } catch (e) { return {}; }
-}
-function saveFavs() {
-  try { localStorage.setItem("favs", JSON.stringify(state.favs)); } catch (e) { /* stockage indisponible */ }
-}
+const state = { jobs: [], nbSkills: 0, favs: loadFavs() };
+function loadFavs() { try { return JSON.parse(localStorage.getItem("favs") || "{}"); } catch (e) { return {}; } }
+function saveFavs() { try { localStorage.setItem("favs", JSON.stringify(state.favs)); } catch (e) { /* stockage indisponible */ } }
 
 // ---------- Navigation ----------
+const TITLES = { dash: "Vue d'ensemble", cv: "Mon CV", results: "Offres d'emploi", favs: "Favoris" };
 function showView(name) {
   for (const v of ["dash", "cv", "results", "favs"]) {
     $("view-" + v).hidden = v !== name;
     document.querySelector('nav button[data-view="' + v + '"]').classList.toggle("active", v === name);
   }
+  $("crumb").textContent = TITLES[name];
   if (name === "favs") renderFavs();
   if (name === "dash") renderDash();
+  window.scrollTo({ top: 0 });
 }
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showView(b.dataset.view)));
 
-// ---------- Étape 1 : CV ----------
-$("file").addEventListener("change", () => {
-  const f = $("file").files[0];
+// ---------- État de l'API ----------
+async function checkApi() {
+  try {
+    const r = await fetch("/health");
+    const ok = r.ok;
+    $("apidot").className = ok ? "" : "off";
+    $("apitxt").textContent = ok ? "API connectée · Maroc" : "API indisponible";
+  } catch (e) { $("apidot").className = "off"; $("apitxt").textContent = "API injoignable"; }
+}
+
+// ---------- Importer / analyser le CV ----------
+const SAMPLES = {
+  web: "Développeuse web basée à Rabat, 3 ans d'expérience. Je conçois des applications avec Python, Django, JavaScript, React, HTML, CSS et SQL. J'utilise Git et Docker au quotidien et je travaille en méthode agile.",
+  data: "Data analyst à Casablanca. Analyse de données avec Python, SQL, Excel et Power BI. Statistiques, machine learning avec scikit-learn, tableaux de bord et reporting pour la direction commerciale.",
+};
+document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
+  $("cvtext").value = SAMPLES[b.dataset.sample];
+  $("analysis").replaceChildren();
+}));
+
+function readFile(f) {
   if (!f) return;
   if (!/\.(txt|md)$/i.test(f.name)) {
     $("analysis").replaceChildren(el("p", "err", "Format non géré : utilisez un fichier .txt ou copiez-collez le texte de votre CV (PDF non pris en charge)."));
     return;
   }
   const reader = new FileReader();
-  reader.onload = () => { $("cvtext").value = reader.result; };
+  reader.onload = () => { $("cvtext").value = reader.result; $("analysis").replaceChildren(el("p", "ok", "Fichier « " + f.name + " » chargé.")); };
   reader.readAsText(f);
-});
+}
+$("file").addEventListener("change", () => readFile($("file").files[0]));
+const drop = $("drop");
+["dragenter", "dragover"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (ev) => readFile(ev.dataTransfer.files[0]));
 
 $("analyze").addEventListener("click", async () => {
   const text = $("cvtext").value.trim();
-  const box = $("analysis");
-  if (text.length < 20) { box.replaceChildren(el("p", "err", "Le texte du CV est trop court (20 caractères minimum).")); return; }
+  const errBox = $("analysis");
+  if (text.length < 20) { errBox.replaceChildren(el("p", "err", "Le texte du CV est trop court (20 caractères minimum).")); return; }
   $("analyze").disabled = true;
-  box.replaceChildren(el("p", "msg", "Analyse en cours…"));
+  errBox.replaceChildren(el("p", "msg", "Analyse en cours…"));
   try {
-    const r = await fetch("/analyze-cv", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: text }),
-    });
+    const r = await fetch("/analyze-cv", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
     if (!r.ok) throw new Error("Erreur " + r.status);
     const a = await r.json();
     $("skills").value = a.skills.join(", ");
     $("experience").value = a.experience;
     if (a.city) $("city").value = a.city;
     state.nbSkills = a.skills.length;
+    errBox.replaceChildren();
+    const box = $("detected");
     box.replaceChildren();
+    const c = el("div", "card");
     if (a.skills.length) {
-      box.appendChild(el("p", "ok", a.skills.length + " compétence(s) détectée(s) :"));
-      for (const s of a.skills) box.appendChild(el("span", "tag", s));
+      c.appendChild(el("p", "ok", a.skills.length + " compétence(s) détectée(s) dans votre CV :"));
+      const w = el("div"); w.style.marginTop = "12px";
+      for (const s of a.skills) w.appendChild(el("span", "tag good", s));
+      c.appendChild(w);
     } else {
-      box.appendChild(el("p", "err", "Aucune compétence reconnue : complétez le champ « Compétences » à l'étape 2."));
+      c.appendChild(el("p", "err", "Aucune compétence reconnue : ajoutez-les dans le champ « Compétences »."));
     }
-    box.appendChild(el("p", a.city ? "ok" : "msg",
-      a.city ? "Ville détectée : " + a.city : "Ville non détectée : choisissez-la à l'étape 2."));
-    box.appendChild(el("p", "msg", "Vérifiez le profil ci-dessous, puis lancez la recherche."));
+    c.appendChild(el("p", a.city ? "ok" : "msg", a.city ? "Ville détectée : " + a.city : "Ville non détectée : choisissez-la ci-dessous."));
+    box.appendChild(c);
+    showView("cv");
   } catch (e) {
-    box.replaceChildren(el("p", "err", "Impossible de joindre l'API : " + e.message));
+    errBox.replaceChildren(el("p", "err", "Impossible de joindre l'API : " + e.message));
   } finally {
     $("analyze").disabled = false;
   }
 });
 
-// ---------- Étape 2 : recherche ----------
+// ---------- Recherche ----------
 $("f").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const msg = $("searchmsg");
   const contracts = [...document.querySelectorAll("#contracts input:checked")].map((c) => c.value);
   if (!contracts.length) { msg.replaceChildren(el("p", "err", "Choisissez au moins un type de contrat.")); return; }
-
   const skillsText = $("skills").value.trim();
   state.nbSkills = skillsText.split(/[,;]+/).filter((s) => s.trim()).length;
   const body = {
-    skills: skillsText,
-    experience: $("experience").value.trim(),
-    desired_fields: $("desired").value.trim(),
-    city: $("city").value.trim(),
-    mobility: $("mobility").value.split(",").map((s) => s.trim()).filter(Boolean),
-    contracts: contracts,
-    k: parseInt($("k").value, 10),
+    skills: skillsText, experience: $("experience").value.trim(), desired_fields: $("desired").value.trim(),
+    city: $("city").value.trim(), mobility: $("mobility").value.split(",").map((s) => s.trim()).filter(Boolean),
+    contracts: contracts, k: parseInt($("k").value, 10),
   };
-
   $("go").disabled = true;
   msg.replaceChildren(el("p", "msg", "Recherche en cours…"));
   try {
-    const r = await fetch("/match", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (!r.ok) throw new Error("Erreur " + r.status);
+    const r = await fetch("/match", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status === 422 ? "profil incomplet ou invalide (code 422)" : "erreur " + r.status);
     state.jobs = await r.json();
     countSearch();
     msg.replaceChildren();
@@ -375,123 +439,124 @@ $("f").addEventListener("submit", async (ev) => {
     prepareFilters();
     renderResults();
     showView("results");
-    if (!state.jobs.length) {
-      $("results-empty").textContent = "Aucune offre trouvée. Essayez d'ajouter des villes de mobilité ou d'autres types de contrat.";
-    }
   } catch (e) {
-    msg.replaceChildren(el("p", "err", "Impossible de joindre l'API : " + e.message));
+    msg.replaceChildren(el("p", "err", "Recherche impossible : " + e.message));
   } finally {
     $("go").disabled = false;
   }
 });
 
-// ---------- Résultats : filtres et tableau ----------
+// ---------- Cartes d'offres ----------
+function initials(title) {
+  const w = title.replace(/[^A-Za-zÀ-ÿ ]/g, " ").split(/\s+/).filter(Boolean);
+  return ((w[0] || "?")[0] + ((w[1] || "")[0] || "")).toUpperCase();
+}
+function tint(id) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 4; return "a" + h; }
+
+function buildCards(list, emptyMsg) {
+  const wrap = el("div", "offers");
+  if (!list.length) return el("div", "vide", emptyMsg || "Aucune offre ne correspond à ces filtres.");
+  for (const j of list) wrap.appendChild(buildCard(j));
+  return wrap;
+}
+
+function buildCard(j) {
+  const c = el("article", "offer");
+  const top = el("div", "otop");
+  top.appendChild(el("div", "av2 " + tint(j.job_id), initials(j.title)));
+  const t = el("div");
+  t.appendChild(el("div", "role", j.role));
+  t.appendChild(el("h4", "", j.title));
+  top.appendChild(t);
+  c.appendChild(top);
+
+  const meta = el("div", "ometa");
+  const city = el("span"); city.appendChild(icon("pin")); city.appendChild(document.createTextNode(j.city));
+  meta.appendChild(city);
+  meta.appendChild(el("span", "", j.work_type));
+  meta.appendChild(el("span", "sc", Math.round(j.score * 100) + " % de compatibilité"));
+  c.appendChild(meta);
+
+  const tags = el("div");
+  for (const s of j.common_skills) tags.appendChild(el("span", "tag good", s));
+  if (!j.common_skills.length) tags.appendChild(el("span", "role", "Aucune compétence commune détectée"));
+  c.appendChild(tags);
+
+  const foot = el("div", "ofoot");
+  const cmp = el("div", "cmp");
+  const bar = el("div", "bar"); const fill = el("i"); fill.style.width = Math.min(100, Math.round(j.score * 100)) + "%";
+  bar.appendChild(fill); cmp.appendChild(bar);
+  cmp.appendChild(el("span", "", "Offre n° " + j.job_id));
+  foot.appendChild(cmp);
+
+  const acts = el("div", "acts");
+  const star = el("button", "star" + (state.favs[j.job_id] ? " on" : ""));
+  star.type = "button"; star.title = "Ajouter aux favoris"; star.setAttribute("aria-label", "Ajouter aux favoris");
+  star.appendChild(icon("star"));
+  star.addEventListener("click", () => toggleFav(j));
+  const link = el("button", "link", "Pourquoi cette offre ?"); link.type = "button";
+  link.appendChild(icon("arrow"));
+  acts.appendChild(star); acts.appendChild(link);
+  foot.appendChild(acts);
+  c.appendChild(foot);
+
+  let open = null;
+  link.addEventListener("click", () => {
+    if (open) { open.remove(); open = null; return; }
+    open = buildDetail(j); c.appendChild(open);
+  });
+  return c;
+}
+
+function buildDetail(j) {
+  const d = el("div", "why");
+  d.appendChild(el("div", "", "Proximité de sens avec votre CV : " + Math.round(j.semantic_score * 100) + " %. Score final : " +
+    Math.round(j.score * 100) + " % (90 % sens, 10 % compétences)."));
+  d.appendChild(el("div", "", j.common_skills.length
+    ? "Compétences de l'offre que votre CV contient : " + j.common_skills.join(", ") + "."
+    : "Aucune compétence commune détectée : le classement repose surtout sur le sens du texte."));
+  const miss = j.missing_skills || [];
+  if (miss.length) {
+    const m = el("div", "", "Compétences demandées que votre CV n'affiche pas : ");
+    m.appendChild(document.createElement("br"));
+    for (const s of miss) m.appendChild(el("span", "tag miss", s));
+    d.appendChild(m);
+  }
+  return d;
+}
+
+// ---------- Filtres ----------
 function fillSelect(id, values, allLabel) {
-  const s = $(id);
-  s.replaceChildren();
+  const s = $(id); s.replaceChildren();
   const o = el("option", "", allLabel); o.value = ""; s.appendChild(o);
   for (const v of values) { const x = el("option", "", v); x.value = v; s.appendChild(x); }
 }
-
 function prepareFilters() {
   fillSelect("fcity", [...new Set(state.jobs.map((j) => j.city))].sort(), "Toutes les villes");
   fillSelect("fcontract", [...new Set(state.jobs.map((j) => j.work_type))].sort(), "Tous les contrats");
   $("q").value = "";
 }
-
 function filtered() {
   const q = $("q").value.trim().toLowerCase();
   const city = $("fcity").value, ct = $("fcontract").value, sort = $("sort").value;
-  const list = state.jobs.filter((j) =>
-    (!city || j.city === city) && (!ct || j.work_type === ct) &&
+  const list = state.jobs.filter((j) => (!city || j.city === city) && (!ct || j.work_type === ct) &&
     (!q || (j.title + " " + j.role + " " + j.common_skills.join(" ")).toLowerCase().includes(q)));
-  list.sort((a, b) => sort === "common"
-    ? b.common_skills.length - a.common_skills.length || b.score - a.score
-    : b[sort] - a[sort]);
+  list.sort((a, b) => sort === "common" ? b.common_skills.length - a.common_skills.length || b.score - a.score : b[sort] - a[sort]);
   return list;
 }
-
 function renderResults() {
   const has = state.jobs.length > 0;
   $("results-empty").hidden = has;
   $("results-box").hidden = !has;
+  $("results-empty").textContent = getSearches() > 0
+    ? "Aucune offre trouvée. Essayez d'ajouter des villes de mobilité ou d'autres types de contrat."
+    : "Aucune recherche pour l'instant. Importez votre CV, puis lancez la recherche.";
   if (!has) return;
   const list = filtered();
-  $("st-n").textContent = state.jobs.length;
-  $("st-best").textContent = Math.round(Math.max(...state.jobs.map((j) => j.score)) * 100) + " %";
-  $("st-skills").textContent = state.nbSkills;
-  $("st-show").textContent = list.length;
-  $("table-results").replaceChildren(buildTable(list));
+  $("results-lead").textContent = list.length + " offre(s) affichée(s) sur " + state.jobs.length + ", classées par compatibilité avec votre CV.";
+  $("table-results").replaceChildren(buildCards(list));
 }
-
-function buildTable(list) {
-  if (!list.length) return el("div", "vide", "Aucune offre ne correspond à ces filtres.");
-  const t = el("table");
-  const head = el("tr");
-  for (const h of ["", "Poste", "Ville", "Contrat", "Score", "Compétences communes", ""]) head.appendChild(el("th", "", h));
-  t.appendChild(head);
-  for (const j of list) {
-    const tr = el("tr");
-    const star = el("td", "star", state.favs[j.job_id] ? "★" : "☆");
-    star.title = "Ajouter aux favoris";
-    star.addEventListener("click", () => toggleFav(j));
-    tr.appendChild(star);
-
-    const poste = el("td");
-    poste.appendChild(el("div", "titre", j.title));
-    poste.appendChild(el("div", "role", j.role));
-    tr.appendChild(poste);
-    tr.appendChild(el("td", "", j.city));
-    tr.appendChild(el("td", "", j.work_type));
-
-    const sc = el("td");
-    sc.appendChild(el("span", "pct", Math.round(j.score * 100) + " %"));
-    const bar = el("div", "bar"); const fill = el("i"); fill.style.width = Math.min(100, Math.round(j.score * 100)) + "%";
-    bar.appendChild(fill); sc.appendChild(bar);
-    tr.appendChild(sc);
-
-    const cs = el("td");
-    if (j.common_skills.length) for (const s of j.common_skills) cs.appendChild(el("span", "tag", s));
-    else cs.appendChild(el("span", "role", "aucune"));
-    tr.appendChild(cs);
-
-    const act = el("td");
-    const link = el("a", "det", "Pourquoi ?");
-    act.appendChild(link);
-    tr.appendChild(act);
-    t.appendChild(tr);
-
-    let open = null;
-    link.addEventListener("click", () => {
-      if (open) { open.remove(); open = null; link.textContent = "Pourquoi ?"; return; }
-      open = buildDetail(j);
-      tr.after(open);
-      link.textContent = "Masquer";
-    });
-  }
-  return t;
-}
-
-function buildDetail(j) {
-  const tr = el("tr", "detail");
-  const td = el("td"); td.colSpan = 7;
-  td.appendChild(el("div", "", "Proximité de sens avec votre CV : " + Math.round(j.semantic_score * 100) +
-    " % · Score final : " + Math.round(j.score * 100) + " % (90 % sens, 10 % compétences)."));
-  td.appendChild(el("div", "", j.common_skills.length
-    ? "Compétences de l'offre que votre CV contient : " + j.common_skills.join(", ") + "."
-    : "Aucune compétence commune détectée : le classement repose surtout sur le sens du texte."));
-  const miss = j.missing_skills || [];
-  if (miss.length) {
-    const d = el("div", "", "Compétences demandées que votre CV n'affiche pas : ");
-    for (const s of miss) d.appendChild(el("span", "tag miss", s));
-    td.appendChild(d);
-  }
-  tr.appendChild(td);
-  return tr;
-}
-
-["q", "fcity", "fcontract", "sort"].forEach((id) =>
-  $(id).addEventListener(id === "q" ? "input" : "change", renderResults));
+["q", "fcity", "fcontract", "sort"].forEach((id) => $(id).addEventListener(id === "q" ? "input" : "change", renderResults));
 
 // ---------- Favoris ----------
 function toggleFav(j) {
@@ -500,32 +565,25 @@ function toggleFav(j) {
   $("nb-favs").textContent = Object.keys(state.favs).length;
   renderResults();
   if (!$("view-favs").hidden) renderFavs();
+  if (!$("view-dash").hidden) renderDash();
 }
-
 function renderFavs() {
   const list = Object.values(state.favs);
-  $("table-favs").replaceChildren(list.length ? buildTable(list) : el("div", "vide", "Aucun favori pour l'instant."));
+  $("table-favs").replaceChildren(buildCards(list, "Aucun favori pour l'instant."));
 }
-
 $("nb-favs").textContent = Object.keys(state.favs).length;
 
-// ---------- Tableau de bord ----------
-const COLORS = ["#6a5cff", "#f4b942", "#ff7a59", "#4fd1a5", "#9aa8ff", "#ff9fbf", "#c084fc", "#5ec8ff", "#e5e7ff", "#b7791f"];
+// ---------- Vue d'ensemble ----------
+const COLORS = ["#6c5ce7", "#f4b942", "#ff9d6c", "#4fd1a5", "#a99bff", "#ff9fbf", "#c084fc", "#5ec8ff", "#e5e7ff", "#b7791f"];
 let stats = null;
-
-function countSearch() {
-  try { localStorage.setItem("nbSearches", String(getSearches() + 1)); } catch (e) { /* ignoré */ }
-}
-function getSearches() {
-  try { return parseInt(localStorage.getItem("nbSearches") || "0", 10); } catch (e) { return 0; }
-}
+function getSearches() { try { return parseInt(localStorage.getItem("nbSearches") || "0", 10); } catch (e) { return 0; } }
+function countSearch() { try { localStorage.setItem("nbSearches", String(getSearches() + 1)); } catch (e) { /* ignoré */ } }
 
 function svgEl(tag, attrs) {
   const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   return e;
 }
-
 function drawDonut(box, entries, total) {
   const R = 70, C = 2 * Math.PI * R;
   const svg = svgEl("svg", { viewBox: "0 0 200 200", width: "180", height: "180" });
@@ -536,10 +594,8 @@ function drawDonut(box, entries, total) {
       "stroke-width": 28, "stroke-dasharray": len + " " + (C - len), "stroke-dashoffset": -off, transform: "rotate(-90 100 100)" }));
     off += len;
   });
-  const t1 = svgEl("text", { x: 100, y: 98, "text-anchor": "middle", "font-size": 12, fill: "#a3abdc" });
-  t1.textContent = "Total";
-  const t2 = svgEl("text", { x: 100, y: 120, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: "#ffffff" });
-  t2.textContent = total;
+  const t1 = svgEl("text", { x: 100, y: 98, "text-anchor": "middle", "font-size": 12, fill: "#9aa1cf" }); t1.textContent = "Total";
+  const t2 = svgEl("text", { x: 100, y: 120, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: "#ffffff" }); t2.textContent = total;
   svg.appendChild(t1); svg.appendChild(t2);
   const legend = el("div", "legend");
   entries.forEach(([label, n], i) => {
@@ -551,7 +607,6 @@ function drawDonut(box, entries, total) {
   });
   box.replaceChildren(svg, legend);
 }
-
 function drawEval(box, ndcg) {
   box.replaceChildren();
   const entries = Object.entries(ndcg);
@@ -564,46 +619,49 @@ function drawEval(box, ndcg) {
     bar.appendChild(fill); row.appendChild(bar); box.appendChild(row);
   }
 }
-
-function card(value, label, hot) {
-  const c = el("div", hot ? "kpi hot" : "kpi");
-  c.appendChild(el("b", "", String(value))); c.appendChild(el("span", "", label));
-  return c;
+function kpi(ic, tone, label, value, sub) {
+  const k = el("div", "kpi");
+  const sq = el("div", "sq " + tone); sq.appendChild(icon(ic)); k.appendChild(sq);
+  const t = el("div");
+  t.appendChild(el("div", "l", label));
+  const v = el("div", "v"); v.appendChild(el("b", "", String(value))); if (sub) v.appendChild(el("small", "", sub));
+  t.appendChild(v); k.appendChild(t);
+  return k;
 }
-
 function renderDash() {
-  const best = state.jobs.length ? Math.round(Math.max(...state.jobs.map((j) => j.score)) * 100) + " %" : "–";
-  const cards = [
-    card(stats ? stats.jobs : "…", "offres dans la base"),
-    card(stats ? Object.keys(stats.cities).length : "…", "villes couvertes"),
-    card(getSearches(), "recherches effectuées"),
-    card(state.nbSkills, "compétences détectées (dernier CV)"),
-    card(Object.keys(state.favs).length, "offres favorites"),
-    card(best, "meilleur score (dernière recherche)", true),
-  ];
-  $("dash-cards").replaceChildren(...cards);
+  const hasSearch = state.jobs.length > 0;
+  const best = hasSearch ? Math.round(Math.max(...state.jobs.map((j) => j.score)) * 100) + " %" : "–";
+  $("dash-cards").replaceChildren(
+    kpi("brief", "", "Offres disponibles", stats ? stats.jobs : "…", "dans la base"),
+    kpi("target", "g", "Meilleure compatibilité", best, hasSearch ? "dernière recherche" : "en attente du CV"),
+    kpi("pin", "v", "Villes couvertes", stats ? Object.keys(stats.cities).length : "…", "au Maroc"),
+    kpi("star", "g", "Offres favorites", Object.keys(state.favs).length, getSearches() + " recherche(s)"));
   if (stats) {
     drawDonut($("donut"), Object.entries(stats.cities).sort((a, b) => b[1] - a[1]), stats.jobs);
     drawEval($("evalbars"), stats.evaluation.ndcg);
     $("evalnote").textContent = "Mesuré sur " + stats.evaluation.nb_cv + " CV et " + stats.evaluation.nb_paires +
       " paires CV-offre notées (notes attribuées par une IA, un seul annotateur).";
   }
-  const last = state.jobs.slice(0, 5);
-  $("dash-last").replaceChildren(last.length ? buildTable(last) : el("div", "vide", "Aucune recherche pour l'instant."));
+  const last = state.jobs.slice(0, 3);
+  $("dash-more").hidden = !hasSearch;
+  $("dash-sub").textContent = hasSearch ? "Vos meilleures offres" : "Au Maroc";
+  if (hasSearch) {
+    $("dash-last").replaceChildren(buildCards(last));
+  } else {
+    const inv = el("div", "invite"); inv.appendChild(icon("spark"));
+    inv.appendChild(el("span", "", "Importez votre CV : vos meilleures offres s'afficheront ici, classées par compatibilité."));
+    $("dash-last").replaceChildren(inv);
+  }
 }
-
 async function loadStats() {
-  try {
-    const r = await fetch("/stats");
-    if (r.ok) { stats = await r.json(); renderDash(); }
-  } catch (e) { /* l'API sera rejoignable plus tard */ }
+  try { const r = await fetch("/stats"); if (r.ok) { stats = await r.json(); renderDash(); } } catch (e) { /* l'API sera rejoignable plus tard */ }
 }
 
-$("hero-cta").addEventListener("click", () => showView("cv"));
+$("hero-cta").addEventListener("click", () => { $("cvtext").scrollIntoView({ behavior: "smooth", block: "center" }); $("cvtext").focus({ preventScroll: true }); });
 $("dash-full").addEventListener("click", () => showView("results"));
-$("newsearch").addEventListener("click", () => showView("cv"));
 showView("dash");
 loadStats();
+checkApi();
 </script>
 </body>
 </html>
