@@ -53,5 +53,6 @@ class Engine:
                 "city": r["city"], "work_type": r["work_type"],
                 "score": round(final, 3), "semantic_score": round(s, 3),
                 "common_skills": sorted(have & self.job_skills[j]),
+                "missing_skills": sorted(self.job_skills[j] - have)[:8],
             })
         return out
