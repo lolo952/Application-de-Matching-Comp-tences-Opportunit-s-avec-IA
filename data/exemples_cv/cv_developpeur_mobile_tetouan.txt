@@ -1,0 +1,22 @@
+Rania Fassi
+Développeuse d'applications mobiles
+Tétouan, Maroc
+
+PROFIL
+Développeuse mobile avec 2 ans d'expérience en applications Android et multiplateformes. Je cherche un poste en CDI, en CDD ou en freelance à Tétouan ou à Tanger.
+
+COMPÉTENCES
+Flutter, Dart, Kotlin, Android, Java, React Native, JavaScript, Firebase, API REST, Git, SQL, UI/UX, Figma.
+
+EXPÉRIENCE PROFESSIONNELLE
+Développeuse mobile, Studio Rif Apps, Tétouan (2024 - aujourd'hui)
+Développement d'une application de réservation avec Flutter et Firebase. Intégration d'API REST et publication sur le Play Store.
+
+Développeuse Android junior, Startup LivraisonExpress, Tétouan (2023 - 2024)
+Création d'écrans en Kotlin, correction de bugs et tests sur appareils.
+
+FORMATION
+Licence en informatique, Faculté des sciences de Tétouan (2023)
+
+LANGUES
+Arabe (langue maternelle), Français (courant), Anglais (intermédiaire), Espagnol (courant)

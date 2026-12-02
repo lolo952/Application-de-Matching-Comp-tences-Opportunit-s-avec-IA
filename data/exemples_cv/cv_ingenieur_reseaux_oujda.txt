@@ -1,0 +1,22 @@
+Hamza Berrada
+Ingénieur réseaux et systèmes
+Oujda, Maroc
+
+PROFIL
+Ingénieur réseaux et systèmes avec 4 ans d'expérience en administration de réseaux, sécurité et supervision. À la recherche d'un poste en CDI à Oujda.
+
+COMPÉTENCES
+Réseaux, administration systèmes, Linux, Windows Server, Cisco, TCP/IP, VPN, pare-feu, cybersécurité, virtualisation, VMware, Docker, supervision, Bash, Python.
+
+EXPÉRIENCE PROFESSIONNELLE
+Ingénieur réseaux, Oriental Télécom, Oujda (2022 - aujourd'hui)
+Administration du réseau de l'entreprise, configuration de routeurs Cisco, mise en place de VPN et de pare-feu, supervision des serveurs Linux.
+
+Technicien systèmes et réseaux, Groupe Optima, Oujda (2021 - 2022)
+Maintenance du parc informatique, support aux utilisateurs et sauvegardes.
+
+FORMATION
+Diplôme d'ingénieur en télécommunications et réseaux, ENSA Oujda (2021)
+
+LANGUES
+Arabe (langue maternelle), Français (courant), Anglais (courant)

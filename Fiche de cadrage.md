@@ -8,10 +8,10 @@
 
 
 ---
-
+essai de cahier
 # 1. Bilan et périmètre
 
-## 1. Quel problème métier traitez-vous, pour quel utilisateur et avec quel résultat attendu ?
+## 1. Quel problème métier traitez-vous, pour quel utilisateur et avec quel résultat attendu?
 
 Notre projet consiste à développer une application de matching entre les profils des candidats et les offres d'emploi. Les candidats doivent souvent consulter plusieurs offres pour trouver celles qui correspondent à leurs compétences et à leur expérience.
 Notre application permettra au candidat de fournir son CV, d'extraire ses compétences et de recevoir un classement des offres les plus adaptées à son profil.
