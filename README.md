@@ -24,7 +24,11 @@ Profil -> /match -> filtre dur (ville ou mobilité, contrat) -> similarité sém
 | `src/04_extract_skills.py` | Compétences de chaque CV et de chaque offre (fichiers `*_skills.parquet`) |
 | `src/cv_parser.py` | Analyse d'un CV collé en texte : compétences, ville, expérience |
 | `src/engine.py` | Moteur : charge le modèle et les offres une seule fois, score hybride, compétences communes et manquantes |
-| `src/api.py` | API FastAPI : `/analyze-cv`, `/match`, `/stats`, `/health` et page web |
+| `src/categories.py` | Les 146 titres de poste rangés en 11 catégories de métier (étiquettes de l'équipe) |
+| `src/classifier.py` | Classifieur de CV par catégorie de métier (k plus proches voisins sur les embeddings des offres) |
+| `src/rag.py` | Assistant (RAG) : réponse à une question à partir des offres retrouvées, avec modèle de langage facultatif |
+| `src/06_eval_classification.py` | Évaluation du classifieur (offres et 14 CV d'exemple) |
+| `src/api.py` | API FastAPI : `/analyze-cv`, `/classify-cv`, `/match`, `/ask`, `/stats`, `/health` et page web |
 | `src/static/index.html` | Interface web : tableau de bord, import du CV, résultats filtrables, favoris |
 | `src/02_baseline_match.py`, `src/03_make_annotation_sheet.py`, `src/05_hybrid_eval.py` | Matching de référence, feuille d'annotation, mesure du NDCG@5 |
 | `tests/` | Tests pytest (modèle d'IA remplacé par un faux : aucun téléchargement) |
@@ -74,8 +78,16 @@ Dans l'interface : *Mon CV*, charger un fichier `.txt` de `data/exemples_cv/` (o
 | `/` | GET | Page web |
 | `/health` | GET | État de l'API et nombre d'offres chargées |
 | `/analyze-cv` | POST | Détecte compétences, ville et expérience dans le texte d'un CV |
+| `/classify-cv` | POST | Catégories de métier les plus probables pour un CV (les 3 meilleures, avec leur probabilité) |
+| `/ask` | POST | Assistant (RAG) : répond à une question à partir des offres les plus proches. Corps : `question` (3 à 500 caractères) ; `cv_text`, `city`, `contracts`, `mobility` et `k` (1 à 5) facultatifs. Renvoie la réponse, le mode (`extractif` ou `llm`) et les offres utilisées |
 | `/match` | POST | Classe les offres pour un profil (compétences, ville et contrats obligatoires ; mobilité, expérience et `k` de 1 à 20 facultatifs) |
 | `/stats` | GET | Offres par ville et par contrat, résultats de l'évaluation |
+
+## Classification du métier et assistant (RAG)
+
+**Classification.** Chaque offre reçoit une catégorie de métier (11 au total, voir `src/categories.py`) d'après son titre. Un CV prend les catégories de ses 15 offres les plus proches, pondérées par la similarité : c'est un classifieur k plus proches voisins, sans entraînement lourd. Il s'affiche dans la page « Mon CV » et ne change pas le classement des offres. Les étiquettes ont été faites à la main à partir des titres : elles sont à relire par l'équipe. Pour mesurer la qualité : `python src/06_eval_classification.py`.
+
+**Assistant (RAG).** L'utilisateur pose une question (compétences manquantes, missions, expérience, diplôme, salaire, pourquoi une offre). L'API retrouve les offres les plus proches de la question (et du CV si fourni), puis répond à partir de leurs champs. Par défaut, la réponse est construite sans modèle de langage (mode `extractif`). Pour qu'un modèle de langage rédige la réponse, définir `LLM_URL` (serveur compatible OpenAI, par exemple Ollama : `http://host.docker.internal:11434/v1/chat/completions`) et, si besoin, `LLM_MODEL`. Si le serveur ne répond pas, l'API retombe sur le mode `extractif`. Les offres utilisées sont toujours renvoyées avec la réponse.
 
 ## Évaluation
 
@@ -117,4 +129,6 @@ Les tests couvrent l'extraction de compétences, l'analyse d'un CV, le filtre vi
 - **CV en texte uniquement** : les fichiers PDF ne sont pas pris en charge. La ville est détectée parmi 10 villes du jeu de données, et les contrats sont à cocher à la main.
 - **Offres fixes** : environ 957 offres issues d'un jeu de données, sans mise à jour ni dates de clôture.
 - **Latence non mesurée** : la durée d'une requête n'a pas été chronométrée.
+- **Classification non évaluée à ce jour** : les 11 catégories sont déduites des titres, et le score du classifieur doit être mesuré avec `src/06_eval_classification.py` avant d'être cité. Un CV hors des 11 métiers sera quand même rangé dans la catégorie la plus proche.
+- **Assistant limité** : sans modèle de langage, les réponses sont des phrases types construites à partir des offres, et les offres viennent d'un jeu de données fixe (salaires et descriptions non vérifiés). Avec un modèle de langage, la qualité dépend du modèle choisi.
 - Aide à la décision uniquement : le score indique une proximité de profil, pas une chance d'embauche.

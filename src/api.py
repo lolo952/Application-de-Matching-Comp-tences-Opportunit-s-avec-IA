@@ -72,6 +72,39 @@ class CVAnalysis(BaseModel):
     experience: str
 
 
+class CategoryOut(BaseModel):
+    category: str
+    probability: float
+
+
+class CVClassification(BaseModel):
+    categories: List[CategoryOut]
+
+
+class AskIn(BaseModel):
+    question: str = Field(..., min_length=3, max_length=500, examples=["Quelles compétences me manquent ?"])
+    cv_text: str = Field("", max_length=20000)
+    city: Optional[str] = None
+    contracts: List[str] = Field(default_factory=list)
+    mobility: List[str] = Field(default_factory=list)
+    k: int = Field(3, ge=1, le=5)
+
+
+class SourceOut(BaseModel):
+    job_id: str
+    title: str
+    city: str
+    work_type: str
+    score: float
+
+
+class AskOut(BaseModel):
+    answer: str
+    mode: str
+    intent: str
+    sources: List[SourceOut]
+
+
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
@@ -91,6 +124,18 @@ def match(cv: CVIn):
 def analyze(cv: CVTextIn):
     """Détecte compétences, ville et expérience dans le texte d'un CV."""
     return analyze_cv(cv.text)
+
+
+@app.post("/classify-cv", response_model=CVClassification)
+def classify_cv(cv: CVTextIn):
+    """Catégories de métier les plus probables pour un CV (classifieur k plus proches voisins)."""
+    return {"categories": state["engine"].classify(cv.text)}
+
+
+@app.post("/ask", response_model=AskOut)
+def ask(q: AskIn):
+    """Assistant (RAG) : répond à une question en s'appuyant sur les offres les plus proches."""
+    return state["engine"].ask(q.question, q.cv_text, q.city, q.contracts, q.mobility, q.k)
 
 
 class StatsOut(BaseModel):
