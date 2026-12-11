@@ -3,6 +3,10 @@ services:
     build: .
     ports:
       - "8000:8000"
+    # Facultatif : un modèle de langage pour l'assistant (RAG). Sans cette ligne, l'assistant répond sans modèle de langage.
+    # environment:
+    #   LLM_URL: http://host.docker.internal:11434/v1/chat/completions
+    #   LLM_MODEL: llama3.2
     volumes:
       # les données ne sont pas dans l'image (elles contiennent des CV) : on les monte en lecture seule
       - ./data/processed:/app/data/processed:ro

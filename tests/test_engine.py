@@ -51,3 +51,57 @@ def test_k_limite_le_nombre_de_resultats():
 
 def test_ville_sans_offre_renvoie_liste_vide():
     assert moteur().recommend({**CV, "city": "Oujda"}, k=5) == []
+
+
+def moteur_rag():
+    e = moteur()
+    e.jobs["description"] = ["Analyse de données", "Développement Java", "Cuisine", "Analyse"]
+    e.jobs["responsibilities"] = ["Tableaux de bord", "Code", "Plats", "Rapports"]
+    e.jobs["experience_req"] = ["2 to 5 Years"] * 4
+    e.jobs["qualification"] = ["BA"] * 4
+    e.jobs["salary"] = [50000.0] * 4
+    e.job_cat = ["Informatique & Données", "Informatique & Données", "Autre", "Informatique & Données"]
+    return e
+
+
+def test_classify_renvoie_la_categorie_des_offres_proches():
+    res = moteur_rag().classify("Python SQL", k=2)
+    assert res[0]["category"] == "Informatique & Données"
+
+
+def test_ask_retrouve_des_offres_et_repond(monkeypatch):
+    monkeypatch.delenv("LLM_URL", raising=False)
+    res = moteur_rag().ask("Quelles missions ?", cv_text="Python SQL", k=2)
+    assert res["mode"] == "extractif" and res["intent"] == "missions"
+    assert len(res["sources"]) == 2
+    assert res["answer"]
+
+
+def test_ask_avec_filtre_ville_et_contrat(monkeypatch):
+    monkeypatch.delenv("LLM_URL", raising=False)
+    res = moteur_rag().ask("Quelles missions ?", city="Fes", contracts=["CDI"], k=3)
+    assert [s["job_id"] for s in res["sources"]] == ["j4"]
+
+
+def test_ask_sans_offre_proche(monkeypatch):
+    monkeypatch.delenv("LLM_URL", raising=False)
+    res = moteur_rag().ask("Quelles missions ?", city="Oujda", contracts=["CDI"])
+    assert res["sources"] == [] and "aucune offre" in res["answer"]
+
+
+def test_ask_avec_cv_la_recherche_utilise_le_texte_du_cv(monkeypatch):
+    monkeypatch.delenv("LLM_URL", raising=False)
+    e = moteur_rag()
+    vus = []
+
+    class Espion(FauxModele):
+        def encode(self, textes, **kwargs):
+            vus.extend(textes)
+            return super().encode(textes, **kwargs)
+
+    e.model = Espion()
+    e.ask("Quelle expérience est demandée ?", cv_text="Ingénieure chimiste, contrôle qualité")
+    assert vus == ["Ingénieure chimiste, contrôle qualité"]
+    vus.clear()
+    e.ask("Quelle expérience est demandée ?")
+    assert vus == ["Quelle expérience est demandée ?"]
