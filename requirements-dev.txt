@@ -5,3 +5,5 @@ numpy==2.5.5
 pydantic==2.14.4
 pytest
 httpx
+pypdf
+reportlab

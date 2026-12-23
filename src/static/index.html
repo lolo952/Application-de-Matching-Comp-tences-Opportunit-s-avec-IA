@@ -144,6 +144,67 @@ h2.page{font-family:var(--serif);font-weight:400;font-size:52px;margin:0 0 8px}
 .evbar i{display:block;height:100%;background:var(--surface2);border:0;background:#4a52a0}.evbar i.best{background:linear-gradient(90deg,var(--violet),var(--gold))}
 footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:10px}
 
+.graphbox{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+svg.graph{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+svg.graph text{fill:var(--txt);font-size:11px;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+svg.graph circle{cursor:grab}
+.gtip{position:absolute;pointer-events:none;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;max-width:280px;z-index:2}
+.glegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--muted);font-size:13px}
+.glegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.gnote{color:var(--muted);font-size:14px}
+.modalback{position:fixed;inset:0;background:rgba(5,7,24,.78);z-index:50;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:40px 20px}
+.modalbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;width:100%;max-width:1040px;padding:32px 34px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.mhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}
+.mhead h3{font-family:var(--serif);font-weight:500;font-size:34px;margin:4px 0 6px;line-height:1.15}
+.mhead .sub{color:var(--muted);font-size:14.5px}
+.mclose{border:1px solid var(--line);background:transparent;border-radius:10px;width:40px;height:40px;cursor:pointer;color:var(--txt);font-size:20px;line-height:1}
+.mclose:hover{background:rgba(255,255,255,.06)}
+.mgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-bottom:20px}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.mcard h4{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 14px}
+.mscore{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;flex:none}
+.ring text{fill:var(--txt)}
+.mbars{flex:1;min-width:220px;display:grid;gap:14px}
+.mrow .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.mrow .t span:last-child{color:var(--muted)}
+.mbar{height:8px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--violet);border-radius:6px}
+.mbar i.g{background:var(--green)}
+.mbar i.o{background:var(--orange)}
+.mnote{color:var(--muted);font-size:13.5px;margin:16px 0 0}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14.5px}
+.mlist li{display:flex;gap:10px;align-items:flex-start}
+.mlist .i{flex:none;width:18px;height:18px;margin-top:2px;color:var(--green)}
+.mlist li.warn .i{color:var(--orange)}
+.skrow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 150px;gap:16px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.skrow:first-of-type{border-top:0}
+.skrow .st{font-size:13px;text-align:right}
+.skrow .st.ok{color:var(--green)}
+.skrow .st.no{color:var(--orange)}
+.skhead{display:grid;grid-template-columns:minmax(120px,190px) 1fr 150px;gap:16px;color:var(--muted);font-size:13px;margin-bottom:4px}
+.skhead span:last-child{text-align:right}
+.tips{display:grid;gap:12px}
+.tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.tip b{color:var(--orange)}
+.simgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sim{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;color:var(--txt);cursor:pointer;font:inherit}
+.sim:hover{border-color:var(--lav)}
+.sim b{display:block;font-size:15px;margin-bottom:4px}
+.sim span{color:var(--muted);font-size:13px}
+@media(max-width:860px){.mgrid,.simgrid{grid-template-columns:1fr}.skrow,.skhead{grid-template-columns:1fr 90px}.skrow .mbar,.skhead span:nth-child(2){display:none}.modalbox{padding:22px 18px}}
+.rgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.rkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.rkpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.rkpi b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.1}
+.rkpi span{color:var(--muted);font-size:13.5px}
+.rcols{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+.xitem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.xitem span{display:block;color:var(--muted);font-size:12.5px;margin-bottom:4px}
+details.rawjson summary{cursor:pointer;color:var(--lav);margin-top:16px;font-size:14px}
+pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13px;color:var(--txt);margin:10px 0 0}
+@media(max-width:1250px){.rcols{grid-template-columns:1fr}.rkpis{grid-template-columns:1fr 1fr}.rgrid,.xgrid{grid-template-columns:1fr}}
 @media(max-width:1250px){.cols,.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-left:0;padding-left:0}.kpi{border-bottom:1px solid var(--line)}}
 @media(max-width:860px){
   .shell{grid-template-columns:1fr}
@@ -207,7 +268,12 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;display
     <button data-view="cv"><svg class="i" viewBox="0 0 24 24" data-ic="file"></svg>Mon CV</button>
     <button data-view="results"><svg class="i" viewBox="0 0 24 24" data-ic="brief"></svg>Offres d'emploi <span class="badge" id="nb-results">0</span></button>
     <button data-view="ask"><svg class="i" viewBox="0 0 24 24" data-ic="chat"></svg>Assistant</button>
+    <button data-view="graphs"><svg class="i" viewBox="0 0 24 24" data-ic="net"></svg>Carte des compétences</button>
     <button data-view="favs"><svg class="i" viewBox="0 0 24 24" data-ic="star"></svg>Favoris <span class="badge" id="nb-favs">0</span></button>
+  </nav>
+  <p class="navlabel" style="margin-top:26px">Espace recruteur</p>
+  <nav>
+    <button data-view="recruiter"><svg class="i" viewBox="0 0 24 24" data-ic="users"></svg>Trouver des candidats</button>
   </nav>
   <div class="aside-foot">
     <div class="where"><svg class="i" viewBox="0 0 24 24" data-ic="pin"></svg>Votre carrière au Maroc</div>
@@ -241,8 +307,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;display
         <div class="sech"><h3>Votre profil</h3><span>01 / CV</span></div>
         <div class="card">
           <div class="cardhead"><div class="ic"><svg class="i" viewBox="0 0 24 24" data-ic="file"></svg></div><div><b>Votre CV, votre potentiel</b><span>Compétences · Expériences · Ambitions</span></div></div>
-          <label class="drop" id="drop" for="file"><svg class="i" viewBox="0 0 24 24" data-ic="upload"></svg><b>Importer mon CV</b><small>Fichier texte .txt ou .md</small>
-            <input type="file" id="file" accept=".txt,.md,text/plain"></label>
+          <label class="drop" id="drop" for="file"><svg class="i" viewBox="0 0 24 24" data-ic="upload"></svg><b>Importer mon CV</b><small>Fichier PDF, .txt ou .md</small>
+            <input type="file" id="file" accept=".pdf,.txt,.md,application/pdf,text/plain"></label>
           <div class="or">ou votre texte</div>
           <textarea id="cvtext" placeholder="Votre métier, vos compétences et vos expériences…"></textarea>
           <div style="margin-top:22px"><button id="analyze" type="button" class="btn primary block"><span style="display:inline-flex;gap:12px;align-items:center"><svg class="i" viewBox="0 0 24 24" data-ic="spark"></svg>Analyser mon CV</span><svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
@@ -336,6 +402,55 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;display
   </section>
 
   <!-- ===== Favoris ===== -->
+  <section id="view-recruiter" hidden>
+    <div class="sech"><h3>Espace recruteur</h3><span>Matching inversé</span></div>
+    <p class="lead">Décrivez un poste : l'application classe les CV les plus proches parmi ceux de la base.</p>
+    <form id="rf" class="card form">
+      <div class="samples" style="margin:0 0 6px">Une offre exemple
+        <div><button type="button" class="chip" data-rsample="web">Développeur web <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+        <button type="button" class="chip" data-rsample="data">Data analyst <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+      </div>
+      <label class="l" for="r-title">Intitulé du poste *</label>
+      <input type="text" id="r-title" required maxlength="150" placeholder="Développeur web full stack">
+      <label class="l" for="r-desc">Description du poste *</label>
+      <textarea id="r-desc" required minlength="20" style="min-height:140px" placeholder="Missions, compétences recherchées, contexte…"></textarea>
+      <label class="l" for="r-skills">Compétences requises (facultatif, séparées par des virgules)</label>
+      <input type="text" id="r-skills" placeholder="python, sql, react">
+      <div class="rgrid">
+        <div><label class="l" for="r-city">Ville (facultatif)</label><input type="text" id="r-city" list="cities" placeholder="Rabat"></div>
+        <div><label class="l" for="r-work">Type de contrat</label><select id="r-work"><option value="">Tous les contrats</option><option value="Full-Time">Full-Time (CDI)</option><option value="Contract">Contract (CDD, freelance)</option><option value="Temporary">Temporary (CDD)</option><option value="Intern">Intern (stage)</option></select></div>
+        <div><label class="l" for="r-k">Nombre de candidats</label><select id="r-k"><option>5</option><option selected>10</option><option>20</option></select></div>
+      </div>
+      <div style="margin-top:28px;max-width:360px"><button id="r-go" type="submit" class="btn primary block"><span>Trouver les candidats</span><svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+      <div class="privacy" style="margin-top:18px"><svg class="i" viewBox="0 0 24 24" data-ic="shield"></svg>Les coordonnées des candidats ne sont pas affichées : seul leur identifiant apparaît.</div>
+      <div id="r-msg"></div>
+    </form>
+    <div id="r-out" style="margin-top:28px"></div>
+  </section>
+
+  <section id="view-graphs" hidden>
+    <div class="sech"><h3>Carte des compétences</h3><span>Vos offres et le marché</span></div>
+    <p class="lead">Deux cartes pour comprendre le matching : une autour de votre CV, une pour tout le marché.</p>
+
+    <div class="card" style="margin-bottom:28px">
+      <div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Mon CV et mes offres</h3><span>Après une recherche</span></div>
+      <p class="gnote" style="margin:0 0 14px">Au centre, votre CV. Autour, les offres proposées : plus une offre est proche du CV et grosse, plus son score est haut. Les compétences vertes sont celles que votre CV a déjà ; les compétences orange sont celles qui manquent.</p>
+      <div class="checks" style="margin-bottom:14px"><label><input type="checkbox" id="g-missing" checked> Afficher les compétences manquantes</label></div>
+      <div id="g-match-empty" class="vide">Aucune recherche pour l'instant. Importez votre CV, puis lancez la recherche pour voir cette carte.</div>
+      <div id="g-match" class="graphbox" hidden></div>
+      <div class="glegend" id="g-match-legend"></div>
+    </div>
+
+    <div class="card">
+      <div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Les compétences du marché</h3><span>Toutes les offres</span></div>
+      <p class="gnote" style="margin:0 0 14px">Chaque point est une compétence ; deux compétences sont reliées quand les offres les demandent souvent ensemble. La taille montre combien d'offres la demandent, la couleur montre le métier où elle est la plus fréquente.</p>
+      <div style="margin-bottom:14px;max-width:280px"><label class="l" for="g-top">Nombre de compétences</label><select id="g-top"><option>30</option><option selected>45</option><option>60</option></select></div>
+      <div id="g-skills-msg" class="msg"></div>
+      <div id="g-skills" class="graphbox" hidden></div>
+      <div class="glegend" id="g-skills-legend"></div>
+    </div>
+  </section>
+
   <section id="view-favs" hidden>
     <h2 class="page">Mes favoris</h2>
     <p class="lead">Cliquez sur l'étoile d'une offre pour la garder ici (enregistré dans ce navigateur).</p>
@@ -357,6 +472,8 @@ function el(tag, cls, text) {
 
 // ---------- Icônes ----------
 const ICONS = {
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.3 4.5 2.4 4.5 5"/>',
+  net: '<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="12" cy="10" r="1.6"/><path d="M6.8 7.2l4 2M17.2 7.2l-4 2M12 11.6V15.8M6.2 7.8l4.4 8.6M17.8 7.8l-4.4 8.6"/>',
   spark: '<path d="M9.9 15.5A2 2 0 0 0 8.5 14l-6.1-1.6a.5.5 0 0 1 0-1L8.5 9.9A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
   file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
@@ -386,14 +503,15 @@ function loadFavs() { try { return JSON.parse(localStorage.getItem("favs") || "{
 function saveFavs() { try { localStorage.setItem("favs", JSON.stringify(state.favs)); } catch (e) { /* stockage indisponible */ } }
 
 // ---------- Navigation ----------
-const TITLES = { dash: "Vue d'ensemble", cv: "Mon CV", results: "Offres d'emploi", ask: "Assistant", favs: "Favoris" };
+const TITLES = { dash: "Vue d'ensemble", cv: "Mon CV", results: "Offres d'emploi", ask: "Assistant", favs: "Favoris", graphs: "Carte des compétences", recruiter: "Espace recruteur" };
 function showView(name) {
-  for (const v of ["dash", "cv", "results", "ask", "favs"]) {
+  for (const v of ["dash", "cv", "results", "ask", "graphs", "recruiter", "favs"]) {
     $("view-" + v).hidden = v !== name;
     document.querySelector('nav button[data-view="' + v + '"]').classList.toggle("active", v === name);
   }
   $("crumb").textContent = TITLES[name];
   if (name === "favs") renderFavs();
+  if (name === "graphs") renderGraphs();
   if (name === "dash") renderDash();
   window.scrollTo({ top: 0 });
 }
@@ -421,8 +539,20 @@ document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("cl
 
 function readFile(f) {
   if (!f) return;
+  if (/\.pdf$/i.test(f.name)) {
+    $("analysis").replaceChildren(el("p", "msg", "Lecture du PDF…"));
+    fetch("/extract-pdf", { method: "POST", headers: { "Content-Type": "application/pdf" }, body: f })
+      .then(async (r) => {
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.detail || ("Erreur " + r.status));
+        $("cvtext").value = j.text;
+        $("analysis").replaceChildren(el("p", "ok", "PDF « " + f.name + " » chargé."));
+      })
+      .catch((e) => $("analysis").replaceChildren(el("p", "err", e.message)));
+    return;
+  }
   if (!/\.(txt|md)$/i.test(f.name)) {
-    $("analysis").replaceChildren(el("p", "err", "Format non géré : utilisez un fichier .txt ou copiez-collez le texte de votre CV (PDF non pris en charge)."));
+    $("analysis").replaceChildren(el("p", "err", "Format non géré : utilisez un fichier PDF, .txt ou .md, ou copiez-collez le texte de votre CV."));
     return;
   }
   const reader = new FileReader();
@@ -463,18 +593,21 @@ $("analyze").addEventListener("click", async () => {
       c.appendChild(el("p", "err", "Aucune compétence reconnue : ajoutez-les dans le champ « Compétences »."));
     }
     c.appendChild(el("p", a.city ? "ok" : "msg", a.city ? "Ville détectée : " + a.city : "Ville non détectée : choisissez-la ci-dessous."));
+    let topCat = null;
     try {   // classification du métier : un échec ne bloque pas l'analyse
       const rc = await fetch("/classify-cv", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) });
       if (rc.ok) {
         const cl = await rc.json();
         if (cl.categories.length) {
           const pct = (x) => Math.round(x.probability * 100) + " %";
+          topCat = cl.categories[0].category;
           c.appendChild(el("p", "ok", "Métier le plus proche : " + cl.categories[0].category + " (" + pct(cl.categories[0]) + ")"));
           if (cl.categories.length > 1) c.appendChild(el("p", "msg", "Autres pistes : " + cl.categories.slice(1).map((x) => x.category + " (" + pct(x) + ")").join(", ")));
         }
       }
     } catch (e) { /* classification indisponible */ }
     box.appendChild(c);
+    box.appendChild(buildExtracted(a, topCat));
     showView("cv");
   } catch (e) {
     errBox.replaceChildren(el("p", "err", "Impossible de joindre l'API : " + e.message));
@@ -592,6 +725,7 @@ $("f").addEventListener("submit", async (ev) => {
     const r = await fetch("/match", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status === 422 ? "profil incomplet ou invalide (code 422)" : "erreur " + r.status);
     state.jobs = await r.json();
+    state.lastCV = body;
     countSearch();
     msg.replaceChildren();
     $("nb-results").textContent = state.jobs.length;
@@ -653,7 +787,7 @@ function buildCard(j) {
   star.type = "button"; star.title = "Ajouter aux favoris"; star.setAttribute("aria-label", "Ajouter aux favoris");
   star.appendChild(icon("star"));
   star.addEventListener("click", () => toggleFav(j));
-  const link = el("button", "link", "Pourquoi cette offre ?"); link.type = "button";
+  const link = el("button", "link", "Détail du matching"); link.type = "button";
   link.appendChild(icon("arrow"));
   acts.appendChild(star); acts.appendChild(link);
   foot.appendChild(acts);
@@ -661,8 +795,9 @@ function buildCard(j) {
 
   let open = null;
   link.addEventListener("click", () => {
+    if (state.lastCV) { openDetail(j); return; }   // profil connu : page de détail complète
     if (open) { open.remove(); open = null; return; }
-    open = buildDetail(j); c.appendChild(open);
+    open = buildDetail(j); c.appendChild(open);       // sinon (favoris après rechargement) : petit résumé
   });
   return c;
 }
@@ -682,6 +817,270 @@ function buildDetail(j) {
     d.appendChild(m);
   }
   return d;
+}
+
+// ---------- Analyse structurée du CV ----------
+function buildExtracted(a, topCat) {
+  const card = el("div", "card"); card.style.marginTop = "20px";
+  const h = el("h3", "", "Données extraites de votre CV");
+  h.style.cssText = "font-family:var(--serif);font-weight:500;font-size:26px;margin:0";
+  card.appendChild(h);
+  const items = [
+    ["Compétences", a.skills.length ? a.skills.length + " détectée(s)" : "Aucune"],
+    ["Ville", a.city || "Non détectée"],
+    ["Expérience", a.years_experience != null ? a.years_experience + " an(s) annoncé(s)" : "Non détectée"],
+    ["Études", (a.education || []).join(", ") || "Non détectées"],
+    ["Langues", (a.languages || []).join(", ") || "Non détectées"],
+    ["Métier le plus proche", topCat || "—"],
+  ];
+  const g = el("div", "xgrid");
+  for (const it of items) { const x = el("div", "xitem"); x.append(el("span", "", it[0]), document.createTextNode(it[1])); g.appendChild(x); }
+  card.appendChild(g);
+  card.appendChild(barRow("Complétude de l'analyse", (a.completeness || 0) / 100));
+  card.appendChild(el("p", "mnote", "Complétude = informations trouvées parmi 5 : compétences, ville, expérience, études, langues. Si l'une manque, ajoutez-la dans votre CV ou dans le formulaire ci-dessous."));
+  const det = el("details", "rawjson");
+  det.appendChild(el("summary", "", "Voir les données brutes (JSON)"));
+  det.appendChild(el("pre", "rawjson", JSON.stringify({
+    skills: a.skills, city: a.city, years_experience: a.years_experience, education: a.education || [],
+    languages: a.languages || [], completeness: a.completeness || 0, closest_category: topCat,
+  }, null, 2)));
+  card.appendChild(det);
+  return card;
+}
+
+// ---------- Espace recruteur (matching inversé) ----------
+const R_SAMPLES = {
+  web: { title: "Développeur web full stack", city: "Rabat", work: "Full-Time", skills: "python, django, javascript, react, sql, git",
+    desc: "Nous recherchons un développeur web pour concevoir et maintenir nos applications. Vous maîtrisez Python, Django, JavaScript, React, SQL et Git. Une expérience avec Docker est un plus." },
+  data: { title: "Data analyst", city: "Casablanca", work: "Full-Time", skills: "python, sql, excel, power bi",
+    desc: "Vous analysez les données de l'entreprise avec Python, SQL, Excel et Power BI, construisez des tableaux de bord et présentez vos résultats à la direction commerciale." },
+};
+document.querySelectorAll("[data-rsample]").forEach((b) => b.addEventListener("click", () => {
+  const x = R_SAMPLES[b.dataset.rsample];
+  $("r-title").value = x.title; $("r-desc").value = x.desc; $("r-skills").value = x.skills; $("r-city").value = x.city; $("r-work").value = x.work;
+}));
+
+function buildCandidate(c, rank) {
+  const card = el("article", "offer");
+  const top = el("div", "otop");
+  top.appendChild(el("div", "av2 " + tint(c.cv_id), "#" + rank));
+  const t = el("div");
+  t.appendChild(el("div", "role", c.desired_fields || "Métier non précisé"));
+  t.appendChild(el("h4", "", "Candidat n° " + c.cv_id));
+  top.appendChild(t);
+  card.appendChild(top);
+  const meta = el("div", "ometa");
+  const city = el("span"); city.appendChild(icon("pin")); city.appendChild(document.createTextNode(c.city));
+  meta.appendChild(city);
+  if (c.contracts) meta.appendChild(el("span", "", "Contrats : " + c.contracts));
+  meta.appendChild(el("span", "sc", Math.round(c.score * 100) + " % de compatibilité"));
+  card.appendChild(meta);
+  const tags = el("div");
+  for (const s of c.matched_skills) tags.appendChild(el("span", "tag good", s));
+  for (const s of c.missing_skills.slice(0, 4)) tags.appendChild(el("span", "tag miss", s));
+  if (!c.matched_skills.length) tags.appendChild(el("span", "role", "Aucune compétence demandée détectée dans ce CV"));
+  card.appendChild(tags);
+  const bar = el("div", "bar"); const fill = el("i"); fill.style.width = Math.min(100, Math.round(c.score * 100)) + "%";
+  bar.appendChild(fill); bar.style.marginTop = "14px";
+  card.appendChild(bar);
+  return card;
+}
+
+$("rf").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const msg = $("r-msg"), out = $("r-out");
+  const body = { title: $("r-title").value.trim(), description: $("r-desc").value.trim(), skills: $("r-skills").value.trim(),
+    city: $("r-city").value.trim() || null, work_type: $("r-work").value || null, k: parseInt($("r-k").value, 10) };
+  if (body.description.length < 20) { msg.replaceChildren(el("p", "err", "La description est trop courte (20 caractères minimum).")); return; }
+  $("r-go").disabled = true;
+  msg.replaceChildren(el("p", "msg", "Recherche des candidats… (la première fois, le calcul des CV peut prendre un peu de temps)"));
+  out.replaceChildren();
+  try {
+    const r = await fetch("/recruiter/match", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status === 422 ? "offre incomplète ou invalide (code 422)" : "erreur " + r.status);
+    const d = await r.json();
+    msg.replaceChildren();
+    const k = el("div", "rkpis");
+    const best = d.candidates.length ? Math.round(d.candidates[0].score * 100) + " %" : "—";
+    for (const it of [[d.total_cv, "CV dans la base"], [d.eligible, "CV compatibles (ville, contrat)"], [d.above_threshold, "CV assez proches du poste"], [best, "Meilleur score"]]) {
+      const x = el("div", "rkpi"); x.append(el("b", "", String(it[0])), el("span", "", it[1])); k.appendChild(x);
+    }
+    out.appendChild(k);
+    if (!d.candidates.length) {
+      out.appendChild(el("div", "vide", d.eligible
+        ? "Aucun CV n'est assez proche de ce poste. Essayez une description plus détaillée."
+        : "Aucun CV ne correspond à cette ville et à ce contrat. Essayez sans filtre de ville ou de contrat."));
+      return;
+    }
+    const cols = el("div", "rcols");
+    const left = el("div", "offers");
+    d.candidates.forEach((c, i) => left.appendChild(buildCandidate(c, i + 1)));
+    const right = el("div");
+    const c1 = el("div", "mcard"); c1.style.marginBottom = "20px";
+    c1.appendChild(el("h4", "", "Compétences reconnues dans l'offre"));
+    if (d.offer_skills.length) for (const s of d.offer_skills) c1.appendChild(el("span", "tag", s));
+    else c1.appendChild(el("p", "msg", "Aucune compétence reconnue : le classement repose sur le sens du texte."));
+    right.appendChild(c1);
+    if (d.common_gaps.length) {
+      const c2 = el("div", "mcard");
+      c2.appendChild(el("h4", "", "Compétences qui manquent le plus"));
+      const n = d.candidates.length;
+      for (const g of d.common_gaps) c2.appendChild(barRow(g.skill + " (" + g.count + " sur " + n + ")", g.count / n, "o"));
+      c2.appendChild(el("p", "mnote", "Parmi les candidats affichés, voici les compétences de l'offre que leur CV ne contient pas."));
+      right.appendChild(c2);
+    }
+    cols.append(left, right);
+    out.appendChild(cols);
+  } catch (e) {
+    msg.replaceChildren(el("p", "err", "Recherche impossible : " + e.message));
+  } finally {
+    $("r-go").disabled = false;
+  }
+});
+
+// ---------- Détail du matching (page de détail d'une offre) ----------
+function pctOf(x) { return Math.round(x * 100); }
+function ringSVG(p) {
+  const C = 2 * Math.PI * 52;
+  const s = svgEl("svg", { viewBox: "0 0 130 130", class: "ring", role: "img", "aria-label": "Score de compatibilité : " + p + " %" });
+  s.appendChild(svgEl("circle", { cx: 65, cy: 65, r: 52, fill: "none", stroke: "#171c48", "stroke-width": 12 }));
+  s.appendChild(svgEl("circle", { cx: 65, cy: 65, r: 52, fill: "none", stroke: "#6c5ce7", "stroke-width": 12, "stroke-linecap": "round",
+    "stroke-dasharray": (C * Math.min(p, 100) / 100).toFixed(1) + " " + C.toFixed(1), transform: "rotate(-90 65 65)" }));
+  const t = svgEl("text", { x: 65, y: 70, "text-anchor": "middle", "font-size": 28, "font-weight": 700 }); t.textContent = p + " %";
+  const u = svgEl("text", { x: 65, y: 90, "text-anchor": "middle", "font-size": 10, fill: "#9aa1cf" }); u.textContent = "compatibilité";
+  u.style.fill = "#9aa1cf";
+  s.append(t, u);
+  return s;
+}
+function barRow(label, value, cls) {
+  const r = el("div", "mrow");
+  const t = el("div", "t"); t.append(el("span", "", label), el("span", "", pctOf(value) + " %"));
+  const b = el("div", "mbar"); const i = el("i", cls || ""); i.style.width = Math.min(100, pctOf(value)) + "%"; b.appendChild(i);
+  r.append(t, b);
+  return r;
+}
+function reasonItem(text, warn) {
+  const li = el("li", warn ? "warn" : "");
+  li.appendChild(icon(warn ? "target" : "check"));
+  li.appendChild(el("span", "", text));
+  return li;
+}
+
+async function openDetail(j) {
+  const back = el("div", "modalback");
+  back.setAttribute("role", "dialog"); back.setAttribute("aria-modal", "true"); back.setAttribute("aria-label", "Détail du matching");
+  const box = el("div", "modalbox");
+  back.appendChild(box);
+  const prevOverflow = document.body.style.overflow;
+  function closeIt() { back.remove(); document.body.style.overflow = prevOverflow; document.removeEventListener("keydown", onKey); }
+  function onKey(ev) { if (ev.key === "Escape") closeIt(); }
+  back.addEventListener("click", (ev) => { if (ev.target === back) closeIt(); });
+  document.addEventListener("keydown", onKey);
+  document.body.style.overflow = "hidden";
+  document.body.appendChild(back);
+
+  const head = el("div", "mhead");
+  const ht = el("div");
+  ht.append(el("div", "role", j.role || ""), el("h3", "", j.title), el("div", "sub", j.city + " · " + j.work_type));
+  const close = el("button", "mclose", "×"); close.type = "button"; close.setAttribute("aria-label", "Fermer");
+  close.addEventListener("click", closeIt);
+  head.append(ht, close);
+  box.append(head, el("p", "msg", "Calcul du détail…"));
+  close.focus();
+
+  let d;
+  try {
+    const r = await fetch("/match-detail", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({}, state.lastCV, { job_id: j.job_id })) });
+    if (!r.ok) throw new Error(r.status === 404 ? "offre introuvable" : "erreur " + r.status);
+    d = await r.json();
+  } catch (e) {
+    box.lastChild.replaceWith(el("p", "err", "Détail indisponible : " + e.message));
+    return;
+  }
+  box.lastChild.remove();
+
+  // score + décomposition
+  const grid = el("div", "mgrid");
+  const c1 = el("div", "mcard");
+  c1.appendChild(el("h4", "", "Score de compatibilité"));
+  const sc = el("div", "mscore");
+  sc.appendChild(ringSVG(pctOf(d.score)));
+  const bars = el("div", "mbars");
+  bars.append(barRow("Compétences", d.skill_score, "g"), barRow("Proximité de sens", d.semantic_score), barRow("Métier", d.category_probability, "o"));
+  sc.appendChild(bars);
+  c1.appendChild(sc);
+  c1.appendChild(el("p", "mnote", "Score final = 90 % proximité de sens + 10 % compétences. La barre « Métier » est indicative : elle montre à quel point votre CV rejoint le métier de l'offre (« " + d.category + " ») et n'entre pas dans le score."));
+  // pourquoi
+  const c2 = el("div", "mcard");
+  c2.appendChild(el("h4", "", "Pourquoi cette offre vous correspond"));
+  const ul = el("ul", "mlist");
+  const have = d.skills.filter((s) => s.matched), miss = d.skills.filter((s) => !s.matched);
+  if (!d.skills.length) ul.appendChild(reasonItem("L'offre ne contient pas de compétence reconnue : le classement repose sur le sens du texte.", true));
+  else if (have.length) ul.appendChild(reasonItem("Votre CV contient " + have.length + " des " + d.skills.length + " compétences de l'offre : " + have.slice(0, 6).map((s) => s.skill).join(", ") + (have.length > 6 ? "…" : "") + "."));
+  else ul.appendChild(reasonItem("Aucune des " + d.skills.length + " compétences de l'offre n'est détectée dans votre CV.", true));
+  ul.appendChild(reasonItem("Proximité de sens entre votre CV et l'offre : " + pctOf(d.semantic_score) + " %."));
+  ul.appendChild(d.category_probability > 0
+    ? reasonItem("Cette offre relève du métier « " + d.category + " », que votre CV rejoint à " + pctOf(d.category_probability) + " %.")
+    : reasonItem("Cette offre relève du métier « " + d.category + " » : votre CV ne s'en rapproche pas dans la classification.", true));
+  if (d.same_city) ul.appendChild(reasonItem("L'offre est à " + d.city + ", votre ville."));
+  else if (d.in_mobility) ul.appendChild(reasonItem("L'offre est à " + d.city + ", une ville de votre mobilité."));
+  if (d.contract_ok) ul.appendChild(reasonItem("Le contrat (" + d.work_type + ") fait partie de ceux que vous acceptez."));
+  c2.appendChild(ul);
+  grid.append(c1, c2);
+  box.appendChild(grid);
+
+  // compétences de l'offre
+  const cs = el("div", "mcard"); cs.style.marginBottom = "20px";
+  cs.appendChild(el("h4", "", "Compétences demandées par l'offre"));
+  if (!d.skills.length) cs.appendChild(el("p", "msg", "Aucune compétence reconnue dans cette offre."));
+  else {
+    const sh = el("div", "skhead"); sh.append(el("span", "", "Compétence"), el("span", "", "Poids dans le score compétences"), el("span", "", "Votre CV"));
+    cs.appendChild(sh);
+    const maxW = Math.max(...d.skills.map((s) => s.weight), 0.001);
+    for (const s of d.skills) {
+      const row = el("div", "skrow");
+      const bar = el("div", "mbar"); const i = el("i", s.matched ? "g" : "o"); i.style.width = Math.round(100 * s.weight / maxW) + "%"; bar.appendChild(i);
+      row.append(el("span", "", s.skill), bar, el("span", "st " + (s.matched ? "ok" : "no"), s.matched ? "✓ Vous l'avez" : "✕ Manquante"));
+      cs.appendChild(row);
+    }
+  }
+  box.appendChild(cs);
+
+  // conseils pour le CV
+  const ct = el("div", "mcard"); ct.style.marginBottom = "20px";
+  ct.appendChild(el("h4", "", "Conseils pour améliorer votre CV"));
+  const tips = el("div", "tips");
+  if (miss.length) {
+    for (const s of miss.slice(0, 5)) {
+      const t = el("div", "tip");
+      t.appendChild(el("b", "", s.skill));
+      t.appendChild(document.createTextNode(" : demandée par l'offre (" + pctOf(s.weight) + " % du score compétences). Si vous la maîtrisez, ajoutez-la à votre CV avec un exemple concret (projet, stage, outil utilisé) ; sinon, c'est une piste de formation."));
+      tips.appendChild(t);
+    }
+    tips.appendChild(el("p", "mnote", "N'ajoutez que des compétences que vous avez vraiment : un recruteur les vérifiera en entretien."));
+  } else if (d.skills.length) {
+    tips.appendChild(el("div", "tip", "Votre CV contient toutes les compétences reconnues de cette offre. Pensez à les illustrer par des réalisations concrètes."));
+  } else {
+    tips.appendChild(el("div", "tip", "Cette offre ne liste pas de compétence reconnue. Décrivez vos expériences et vos projets avec les mots de l'offre."));
+  }
+  ct.appendChild(tips);
+  box.appendChild(ct);
+
+  // offres proches
+  if (d.similar.length) {
+    const cn = el("div", "mcard");
+    cn.appendChild(el("h4", "", "Offres proches de celle-ci"));
+    const sg = el("div", "simgrid");
+    for (const o of d.similar) {
+      const b = el("button", "sim"); b.type = "button";
+      b.append(el("b", "", o.title), el("span", "", o.city + " · " + o.work_type + " · proximité " + pctOf(o.similarity) + " %"));
+      b.addEventListener("click", () => { closeIt(); openDetail(o); });
+      sg.appendChild(b);
+    }
+    cn.appendChild(sg);
+    box.appendChild(cn);
+  }
 }
 
 // ---------- Filtres ----------
@@ -818,6 +1217,218 @@ async function loadStats() {
 
 $("hero-cta").addEventListener("click", () => { $("cvtext").scrollIntoView({ behavior: "smooth", block: "center" }); $("cvtext").focus({ preventScroll: true }); });
 $("dash-full").addEventListener("click", () => showView("results"));
+// ---------- Graphes (réseaux, style Gephi) ----------
+const CITY_COLORS = ["#6cc7ff", "#a99bff", "#e8a0bf", "#d58bff", "#8ad7d0", "#7a86d8", "#b7a7ff", "#5ec8ff", "#ff9fbf", "#c084fc"];
+const PALETTE = ["#a99bff", "#4fd1a5", "#f4b942", "#ff9d6c", "#ff7a8a", "#6cc7ff", "#d58bff", "#9be564", "#ffd166", "#7a86d8", "#e8a0bf", "#8ad7d0"];
+function legendRow(box, items) {
+  box.replaceChildren();
+  for (const it of items) {
+    const s = el("span");
+    const dot = el("i"); dot.style.background = it.color;
+    s.append(dot, it.label);
+    box.appendChild(s);
+  }
+}
+
+// Dessine un graphe : nodes {id,label,r,color,showLabel,tip,fx,fy}, edges {s,t,w,d,width}. Mise en page par forces, nœuds déplaçables.
+function drawGraph(box, nodes, edges, label) {
+  box.replaceChildren();
+  const W = 960, H = 560;
+  const root = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "graph", role: "img", "aria-label": label });
+  const gE = svgEl("g", {}), gN = svgEl("g", {});
+  root.append(gE, gN);
+  box.appendChild(root);
+  const tip = el("div", "gtip"); tip.hidden = true; box.appendChild(tip);
+
+  const byId = {};
+  nodes.forEach((n, i) => {
+    const a = (i / nodes.length) * 2 * Math.PI, k = 0.45 + (i % 4) / 6;
+    n.x = n.fx !== undefined ? n.fx : W / 2 + Math.cos(a) * 330 * k;
+    n.y = n.fy !== undefined ? n.fy : H / 2 + Math.sin(a) * 210 * k;
+    n.vx = 0; n.vy = 0; byId[n.id] = n;
+  });
+  const links = edges.map((e) => ({ s: byId[e.s], t: byId[e.t], w: e.w || 1, d: e.d || 90, width: e.width || 1 })).filter((l) => l.s && l.t);
+  const nb = {};
+  for (const l of links) {
+    (nb[l.s.id] = nb[l.s.id] || new Set()).add(l.t.id);
+    (nb[l.t.id] = nb[l.t.id] || new Set()).add(l.s.id);
+  }
+
+  const lineEls = links.map((l) => {
+    const ln = svgEl("line", { stroke: "#a99bff", "stroke-opacity": "0.35", "stroke-width": String(l.width) });
+    gE.appendChild(ln); return ln;
+  });
+  const nodeEls = nodes.map((n) => {
+    const g = svgEl("g", {});
+    const c = svgEl("circle", { r: String(n.r), fill: n.color, stroke: "#0a0d29", "stroke-width": "1.5" });
+    const t = svgEl("text", { "text-anchor": "middle", dy: String(-n.r - 4) });
+    t.textContent = n.label.length > 30 ? n.label.slice(0, 29) + "…" : n.label;
+    t.style.display = n.showLabel ? "" : "none";
+    g.append(c, t); gN.appendChild(g);
+    n.g = g; n.t = t;
+    return g;
+  });
+
+  function render() {
+    links.forEach((l, i) => {
+      const e = lineEls[i];
+      e.setAttribute("x1", l.s.x); e.setAttribute("y1", l.s.y); e.setAttribute("x2", l.t.x); e.setAttribute("y2", l.t.y);
+    });
+    nodes.forEach((n) => n.g.setAttribute("transform", "translate(" + n.x.toFixed(1) + "," + n.y.toFixed(1) + ")"));
+  }
+
+  let alpha = 1, raf = 0;
+  function step() {
+    const N = nodes.length;
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const a = nodes[i], b = nodes[j];
+      let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+      if (d2 < 1) { dx = (i % 2) - 0.5; dy = (j % 2) - 0.5; d2 = 1; }
+      const d = Math.sqrt(d2);
+      let f = 7000 / d2;
+      const minD = a.r + b.r + 6;
+      if (d < minD) f += (minD - d) * 0.15;
+      const fx = (dx / d) * f * alpha, fy = (dy / d) * f * alpha;
+      a.vx -= fx; a.vy -= fy; b.vx += fx; b.vy += fy;
+    }
+    for (const l of links) {
+      const dx = l.t.x - l.s.x, dy = l.t.y - l.s.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const f = (d - l.d) * 0.03 * alpha, fx = (dx / d) * f, fy = (dy / d) * f;
+      l.s.vx += fx; l.s.vy += fy; l.t.vx -= fx; l.t.vy -= fy;
+    }
+    for (const n of nodes) {
+      n.vx += (W / 2 - n.x) * 0.0015 * alpha; n.vy += (H / 2 - n.y) * 0.0015 * alpha;
+      if (n.fx !== undefined || n.drag) { n.vx = 0; n.vy = 0; if (!n.drag) { n.x = n.fx; n.y = n.fy; } continue; }
+      n.vx *= 0.6; n.vy *= 0.6;
+      n.x = Math.min(W - n.r - 4, Math.max(n.r + 4, n.x + n.vx));
+      n.y = Math.min(H - n.r - 14, Math.max(n.r + 14, n.y + n.vy));
+    }
+    alpha = Math.max(alpha * 0.985, 0.0005);
+  }
+  const calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (let i = 0; i < (calme ? 400 : 160); i++) step();   // mise en place initiale
+  render();
+  function loop() {
+    step(); render();
+    raf = alpha > 0.03 ? requestAnimationFrame(loop) : 0;
+  }
+  function wake(a) { alpha = Math.max(alpha, a); if (!raf && !calme) raf = requestAnimationFrame(loop); }
+  if (!calme) { alpha = 0.3; wake(0.3); }
+
+  // survol : met en avant un nœud et ses voisins
+  function focus(n) {
+    nodes.forEach((m) => {
+      const on = !n || m === n || (nb[n.id] && nb[n.id].has(m.id));
+      m.g.style.opacity = on ? "1" : "0.15";
+      m.t.style.display = (m.showLabel || (n && on)) ? "" : "none";
+    });
+    links.forEach((l, i) => {
+      const on = !n || l.s === n || l.t === n;
+      lineEls[i].setAttribute("stroke-opacity", on ? (n ? "0.8" : "0.35") : "0.05");
+    });
+  }
+  nodes.forEach((n) => {
+    n.g.addEventListener("pointerenter", () => {
+      focus(n);
+      tip.textContent = n.tip || n.label; tip.hidden = false;
+    });
+    n.g.addEventListener("pointermove", (ev) => {
+      const r = box.getBoundingClientRect();
+      tip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 220) + "px";
+      tip.style.top = (ev.clientY - r.top + 14) + "px";
+    });
+    n.g.addEventListener("pointerleave", () => { if (!n.drag) { focus(null); tip.hidden = true; } });
+    n.g.addEventListener("pointerdown", (ev) => {
+      n.drag = true; n.g.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    n.g.addEventListener("pointermove", (ev) => {
+      if (!n.drag) return;
+      const r = root.getBoundingClientRect();
+      n.x = Math.min(W - n.r, Math.max(n.r, ((ev.clientX - r.left) / r.width) * W));
+      n.y = Math.min(H - n.r, Math.max(n.r, ((ev.clientY - r.top) / r.height) * H));
+      wake(0.35); if (calme) render();
+    });
+    n.g.addEventListener("pointerup", () => { n.drag = false; });
+  });
+}
+
+function renderMatchGraph() {
+  const box = $("g-match"), vide = $("g-match-empty");
+  if (!state.jobs.length) {
+    vide.hidden = false; box.hidden = true; $("g-match-legend").replaceChildren(); return;
+  }
+  vide.hidden = true; box.hidden = false;
+  const showMissing = $("g-missing").checked;
+  const jobs = state.jobs.slice(0, 15);
+  const maxS = Math.max(...jobs.map((j) => j.score), 0.01);
+  const cities = [...new Set(jobs.map((j) => j.city))];
+  const cityColor = {};
+  cities.forEach((c, i) => { cityColor[c] = CITY_COLORS[i % CITY_COLORS.length]; });
+  const nodes = [{ id: "cv", label: "Mon CV", r: 24, color: "#f4b942", fx: 480, fy: 280, showLabel: true, tip: "Votre CV" }];
+  const edges = [];
+  const skills = {};
+  jobs.forEach((j, i) => {
+    const oid = "o:" + j.job_id, rel = j.score / maxS;
+    nodes.push({ id: oid, label: j.title, r: 9 + 15 * rel, color: cityColor[j.city], showLabel: i < 5,
+      tip: j.title + " · " + j.city + " · score " + j.score.toFixed(2) });
+    edges.push({ s: "cv", t: oid, d: 270 - 130 * rel, width: 1 + 3 * rel });
+    for (const sk of j.common_skills) {
+      if (!skills[sk]) skills[sk] = "ok";
+      edges.push({ s: oid, t: "s:" + sk, d: 85 });
+    }
+    if (showMissing) for (const sk of j.missing_skills || []) {
+      if (!skills[sk]) skills[sk] = "manque";
+      edges.push({ s: oid, t: "s:" + sk, d: 85 });
+    }
+  });
+  for (const sk in skills) {
+    const ok = skills[sk] === "ok";
+    nodes.push({ id: "s:" + sk, label: sk, r: 6, color: ok ? "#4fd1a5" : "#ff9d6c", showLabel: false,
+      tip: sk + (ok ? " · présente dans votre CV" : " · demandée par l'offre, absente du CV") });
+    if (ok) edges.push({ s: "cv", t: "s:" + sk, d: 170 });
+  }
+  const items = [{ color: "#f4b942", label: "Votre CV" }, { color: "#4fd1a5", label: "Compétence que vous avez" }];
+  if (showMissing) items.push({ color: "#ff9d6c", label: "Compétence manquante" });
+  for (const c of cities) items.push({ color: cityColor[c], label: "Offre à " + c });
+  legendRow($("g-match-legend"), items);
+  drawGraph(box, nodes, edges, "Réseau entre votre CV, les offres proposées et les compétences");
+}
+
+async function renderSkillGraph() {
+  const msg = $("g-skills-msg"), box = $("g-skills");
+  msg.textContent = "Chargement du réseau…";
+  try {
+    const r = await fetch("/graph/skills?top=" + $("g-top").value);
+    if (!r.ok) throw new Error("Erreur " + r.status);
+    const g = await r.json();
+    if (!g.nodes.length) { msg.textContent = "Pas assez de données pour dessiner le réseau."; box.hidden = true; return; }
+    const gc = {};
+    g.groups.forEach((n, i) => { gc[n] = PALETTE[i % PALETTE.length]; });
+    const maxC = Math.max(...g.nodes.map((n) => n.count), 1);
+    const nodes = g.nodes.map((n) => ({
+      id: n.id, label: n.id, r: 6 + 16 * Math.sqrt(n.count / maxC), color: gc[n.group],
+      showLabel: n.count / maxC > 0.3 || n.degree >= 4,
+      tip: n.id + " · demandée dans " + n.count + " offres · métier : " + n.group,
+    }));
+    const edges = g.edges.map((e) => ({ s: e.source, t: e.target, d: 190 - 110 * e.weight, width: 0.8 + 3 * e.weight }));
+    msg.textContent = "";
+    box.hidden = false;
+    legendRow($("g-skills-legend"), g.groups.map((n) => ({ color: gc[n], label: n })));
+    drawGraph(box, nodes, edges, "Réseau des compétences les plus demandées");
+  } catch (e) {
+    msg.textContent = "Impossible de charger le réseau : " + e.message;
+    box.hidden = true;
+  }
+}
+
+let skillGraphDrawn = "";
+function renderGraphs() {
+  renderMatchGraph();
+  if (skillGraphDrawn !== $("g-top").value) { skillGraphDrawn = $("g-top").value; renderSkillGraph(); }
+}
+$("g-missing").addEventListener("change", renderMatchGraph);
+$("g-top").addEventListener("change", () => { skillGraphDrawn = $("g-top").value; renderSkillGraph(); });
+
 showView("dash");
 loadStats();
 checkApi();
