@@ -5,15 +5,17 @@ Lancer (depuis la racine du projet) :
 Interface : http://127.0.0.1:8000/   |   Documentation : http://127.0.0.1:8000/docs
 """
 from contextlib import asynccontextmanager
+import io
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from cv_parser import analyze_cv
+from cv_parser import analyze_cv, structure_cv
 from engine import Engine
+from graphs import skill_network
 
 state = {}
 
@@ -62,6 +64,19 @@ class JobOut(BaseModel):
     missing_skills: List[str] = Field(default_factory=list)
 
 
+class DetailIn(CVIn):
+    job_id: str
+
+
+class OfferIn(BaseModel):
+    title: str = Field(..., min_length=2, max_length=150, examples=["Développeur Python"])
+    description: str = Field(..., min_length=20, max_length=20000)
+    skills: str = Field("", max_length=2000)
+    city: Optional[str] = None
+    work_type: Optional[str] = Field(None, examples=["Full-Time"])
+    k: int = Field(10, ge=1, le=20)
+
+
 class CVTextIn(BaseModel):
     text: str = Field(..., min_length=20, max_length=20000, examples=["Développeur web à Rabat. Python, SQL, React."])
 
@@ -70,6 +85,10 @@ class CVAnalysis(BaseModel):
     skills: List[str]
     city: Optional[str]
     experience: str
+    years_experience: Optional[int] = None
+    education: List[str] = Field(default_factory=list)
+    languages: List[str] = Field(default_factory=list)
+    completeness: int = 0
 
 
 class CategoryOut(BaseModel):
@@ -120,10 +139,51 @@ def match(cv: CVIn):
     return state["engine"].recommend(cv.model_dump(), k=cv.k)
 
 
+@app.post("/match-detail")
+def match_detail(d: DetailIn):
+    """Détail du matching entre le profil et une offre : score, décomposition, compétences, offres proches."""
+    cv = d.model_dump(exclude={"job_id", "k"})
+    try:
+        return state["engine"].detail(cv, d.job_id)
+    except KeyError:
+        raise HTTPException(status_code=404, detail="Offre inconnue.")
+
+
+@app.post("/recruiter/match")
+def recruiter_match(o: OfferIn):
+    """Espace recruteur : les CV les plus proches d'une offre (matching inversé)."""
+    return state["engine"].recruit(o.model_dump(exclude={"k"}), k=o.k)
+
+
+@app.post("/extract-pdf")
+async def extract_pdf(request: Request):
+    """Extrait le texte d'un CV au format PDF (le PDF est envoyé tel quel dans le corps de la requête)."""
+    data = await request.body()
+    if not data:
+        raise HTTPException(status_code=400, detail="Fichier vide.")
+    if len(data) > 5_000_000:
+        raise HTTPException(status_code=413, detail="PDF trop volumineux (5 Mo maximum).")
+    if not data.startswith(b"%PDF"):
+        raise HTTPException(status_code=400, detail="Ce fichier n'est pas un PDF.")
+    try:
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(data))
+        text = "\n".join((page.extract_text() or "") for page in reader.pages[:10]).strip()
+    except ImportError:
+        raise HTTPException(status_code=501, detail="Lecture PDF indisponible : installez pypdf.")
+    except Exception:
+        raise HTTPException(status_code=400, detail="PDF illisible.")
+    if len(text) < 20:
+        raise HTTPException(status_code=422, detail="Aucun texte trouvé dans ce PDF (PDF scanné ?). Collez le texte de votre CV.")
+    return {"text": text}
+
+
 @app.post("/analyze-cv", response_model=CVAnalysis)
 def analyze(cv: CVTextIn):
     """Détecte compétences, ville et expérience dans le texte d'un CV."""
-    return analyze_cv(cv.text)
+    res = analyze_cv(cv.text)
+    res.update(structure_cv(cv.text))
+    return res
 
 
 @app.post("/classify-cv", response_model=CVClassification)
@@ -155,3 +215,10 @@ def stats():
         "work_types": {str(k): int(v) for k, v in jobs["work_type"].value_counts().items()},
         "evaluation": EVALUATION,
     }
+
+
+@app.get("/graph/skills")
+def graph_skills(top: int = Query(45, ge=10, le=100)):
+    """Réseau des compétences du marché : nœuds = compétences, liens = compétences demandées ensemble."""
+    e = state["engine"]
+    return skill_network(e.job_skills, e.job_cat, top=top)
