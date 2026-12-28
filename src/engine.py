@@ -11,6 +11,7 @@ from skills_lexicon import extract
 
 ALPHA = 0.1  # poids du score de compétences (voir 05_hybrid_eval.py)
 MIN_SCORE_RAG = 0.25  # seuil de similarité pour retrouver des offres à partir d'une question
+MIN_SCORE_PASSAGE = 0.35  # seuil pour qu'une phrase d'offre réponde à une question libre
 
 
 class Engine:
@@ -184,14 +185,30 @@ class Engine:
             })
         return out
 
+    def passages(self, question, jobs, top=3):
+        """Question libre : les phrases des offres retrouvées les plus proches de la question.
+
+        Le modèle étant multilingue, une question en français retrouve des phrases en anglais.
+        Renvoie une liste de (phrase, offre, similarité), vide si aucune phrase ne dépasse le seuil.
+        """
+        cand = [(p, j) for j in jobs for p in rag.sentences(j)]
+        if not cand:
+            return []
+        emb = np.asarray(self.model.encode([p for p, _ in cand], normalize_embeddings=True, show_progress_bar=False))
+        sims = emb @ self._encode(question)
+        ordre = sorted(range(len(cand)), key=lambda i: -sims[i])
+        return [(cand[i][0], cand[i][1], round(float(sims[i]), 3)) for i in ordre[:top] if sims[i] >= MIN_SCORE_PASSAGE]
+
     def ask(self, question, cv_text="", city=None, contracts=None, mobility=(), k=3):
         """RAG : retrouve des offres puis répond à la question à partir de ces offres."""
         have = set(extract(cv_text)) if cv_text else set()
         salutation = rag.detect_intent(question) == "salutation"
         jobs = [] if salutation else self.retrieve(question, have, city, contracts, mobility, k, profile=cv_text)
-        texte, mode = rag.answer(question, jobs, sorted(have))
+        intent = rag.detect_intent(question)
+        passages = self.passages(question, jobs) if intent == "libre" and jobs else None
+        texte, mode = rag.answer(question, jobs, sorted(have), passages)
         return {
-            "answer": texte, "mode": mode, "intent": rag.detect_intent(question),
+            "answer": texte, "mode": mode, "intent": intent,
             "sources": [{"job_id": j["job_id"], "title": j["title"], "city": j["city"],
                          "work_type": j["work_type"], "score": j["score"]} for j in jobs],
         }

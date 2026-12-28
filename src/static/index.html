@@ -384,7 +384,7 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
   <!-- ===== Assistant (RAG) ===== -->
   <section id="view-ask" hidden>
     <h2 class="page">Assistant</h2>
-    <p class="lead">Posez une question sur les offres : l'assistant retrouve les offres les plus proches et répond à partir d'elles.</p>
+    <p class="lead">Posez n'importe quelle question sur les offres : l'assistant retrouve les offres les plus proches et répond à partir d'elles, en français. S'il ne trouve pas la réponse dans les offres, il le dit.</p>
     <form id="askf" class="askform">
       <div class="askbar">
         <input type="text" id="question" required minlength="3" maxlength="500" placeholder="Posez votre question sur les offres…" aria-label="Votre question" autocomplete="off">
@@ -395,6 +395,9 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
         <button type="button" class="chip askq">Quelles sont les missions ?</button>
         <button type="button" class="chip askq">Quelle expérience est demandée ?</button>
         <button type="button" class="chip askq">Quel diplôme faut-il ?</button>
+        <button type="button" class="chip askq">Compare ces offres</button>
+        <button type="button" class="chip askq">Un conseil pour ma candidature ?</button>
+        <button type="button" class="chip askq">Que peux-tu faire ?</button>
       </div>
       <label class="askopt"><input type="checkbox" id="askprofile" checked> Utiliser mon CV, ma ville et mes contrats (page « Mon CV »)</label>
     </form>
