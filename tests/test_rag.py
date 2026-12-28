@@ -15,6 +15,13 @@ def test_intentions():
     assert rag.detect_intent("Bonjour") == "salutation"
     assert rag.detect_intent("Bonjour, quel salaire ?") == "salaire"
     assert rag.detect_intent("Quelles offres pour moi ?") == "resume"
+    assert rag.detect_intent("Que peux-tu faire ?") == "aide"
+    assert rag.detect_intent("Compare ces offres") == "comparer"
+    assert rag.detect_intent("Quel métier me correspond ?") == "metier"
+    assert rag.detect_intent("Est-ce un CDI ?") == "contrat"
+    assert rag.detect_intent("Un conseil pour ma candidature ?") == "conseil"
+    assert rag.detect_intent("Quelles compétences sont demandées ?") == "competences"
+    assert rag.detect_intent("Faut-il parler anglais ?") == "libre"
 
 
 def test_competences_manquantes():
@@ -30,7 +37,7 @@ def test_cv_couvre_tout():
 
 def test_missions_experience_diplome_salaire():
     assert "tableaux de bord" in rag.build_answer("Quelles missions ?", [JOB])
-    assert "2 to 5 Years" in rag.build_answer("Quelle expérience ?", [JOB])
+    assert "2 à 5 ans" in rag.build_answer("Quelle expérience ?", [JOB])
     assert "BA" in rag.build_answer("Quel diplôme ?", [JOB])
     assert "60000" in rag.build_answer("Quel salaire ?", [JOB])
 
@@ -84,3 +91,41 @@ def test_description_coupee_en_fin_de_mot():
     ligne = rep.splitlines()[1]
     assert ligne.endswith("mot…") and len(ligne) < 220
     assert rag._court("court") == "court"
+
+
+def test_valeurs_traduites_en_francais():
+    assert rag.experience_fr("2 to 5 Years") == "2 à 5 ans"
+    assert rag.contrat_fr("Full-Time") == "temps plein" and rag.contrat_fr("Intern") == "stage"
+    assert "licence" in rag.diplome_fr("BA") and rag.diplome_fr("") == "non précisé"
+    assert "temps plein" in rag.build_answer("Dans quelle ville ?", [JOB])
+
+
+def test_nouvelles_intentions_repondent_a_partir_des_offres():
+    assert "proximité" in rag.build_answer("Compare ces offres", [JOB, {**JOB, "title": "BI Analyst"}])
+    assert "temps plein" in rag.build_answer("Quel type de contrat ?", [JOB])
+    assert "Informatique & Données" in rag.build_answer("Quel métier ?", [JOB])
+    rep = rag.build_answer("Un conseil pour ma candidature ?", [JOB], ["python"])
+    assert "python" in rep and "sql" in rep
+    assert "sql" in rag.build_answer("Quelles compétences sont demandées ?", [JOB])
+    assert "page « Offres d'emploi »" in rag.build_answer("Combien d'offres ?", [JOB])
+
+
+def test_aide_sans_offres():
+    texte, mode = rag.answer("Que peux-tu faire ?", [])
+    assert texte == rag.MESSAGE_AIDE and mode == "extractif"
+
+
+def test_question_libre_avec_passages():
+    passages = [("Fluent English is required for client meetings", JOB, 0.62)]
+    rep = rag.build_answer("Faut-il parler anglais ?", [JOB], passages=passages)
+    assert "Fluent English" in rep and "Data Analyst" in rep
+
+
+def test_question_libre_sans_passage_l_assistant_le_dit():
+    rep = rag.build_answer("Quelle est la capitale de la France ?", [JOB], passages=[])
+    assert "ne contiennent pas de réponse" in rep and "Data Analyst" not in rep
+
+
+def test_phrases_des_offres():
+    job = {**JOB, "description": "First sentence is long enough here. Short.", "responsibilities": "Build dashboards for the sales team."}
+    assert rag.sentences(job) == ["First sentence is long enough here", "Build dashboards for the sales team"]

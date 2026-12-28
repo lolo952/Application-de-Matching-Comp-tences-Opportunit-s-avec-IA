@@ -105,3 +105,28 @@ def test_ask_avec_cv_la_recherche_utilise_le_texte_du_cv(monkeypatch):
     vus.clear()
     e.ask("Quelle expérience est demandée ?")
     assert vus == ["Quelle expérience est demandée ?"]
+
+
+def test_question_libre_renvoie_des_passages(monkeypatch):
+    monkeypatch.delenv("LLM_URL", raising=False)
+    e = moteur_rag()
+    e.jobs["description"] = ["Fluent English is required for meetings with clients.", "Java code", "Cuisine", "Reports"]
+    res = e.ask("Faut-il parler anglais ?", k=1)
+    assert res["intent"] == "libre"
+    assert "Fluent English is required" in res["answer"]
+
+
+def test_question_libre_sans_passage_proche(monkeypatch):
+    monkeypatch.delenv("LLM_URL", raising=False)
+    e = moteur_rag()
+
+    class Orthogonal(FauxModele):  # la question est éloignée de toutes les phrases
+        def encode(self, textes, **kwargs):
+            if textes == ["Quelle est la capitale de la France ?"]:
+                return np.array([[0.0, 1.0]])
+            return super().encode(textes, **kwargs)
+
+    e.model = Orthogonal()
+    e.job_emb = np.array([[0.6, 0.8]] * 4)  # offres retrouvées, mais aucune phrase ne répond
+    res = e.ask("Quelle est la capitale de la France ?", k=2)
+    assert res["sources"] and "ne contiennent pas de réponse" in res["answer"]
