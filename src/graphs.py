@@ -7,25 +7,37 @@ from collections import Counter
 from math import sqrt
 
 
-def skill_network(job_skills, job_cats, top=45, max_links_per_node=3, min_together=2):
+def skill_network(job_skills, job_cats, top=45, max_links_per_node=3, min_together=2, category=None, titles=None):
     """job_skills : liste d'ensembles de compétences (un par offre) ; job_cats : catégorie de chaque offre.
 
-    Renvoie {"nodes": [...], "edges": [...], "groups": [...]} (format simple pour le navigateur)."""
-    freq = Counter(s for sk in job_skills for s in sk)
+    category : si donné, le réseau est calculé seulement sur les offres de cette catégorie de métier
+    (le groupe de chaque compétence reste calculé sur toutes les offres).
+    titles : titres des offres (facultatif) ; chaque nœud reçoit alors les titres qui la demandent le plus.
+
+    Renvoie {"nodes": [...], "edges": [...], "groups": [...], "categories": [...], "total_jobs": n}."""
+    job_skills, job_cats = list(job_skills), list(job_cats)
+    categories = sorted(set(job_cats))
+    idx = [i for i, c in enumerate(job_cats) if category is None or c == category]
+    freq = Counter(s for i in idx for s in job_skills[i])
     keep = [s for s, _ in freq.most_common(top)]
     keep_set = set(keep)
 
-    # nombre d'offres de chaque catégorie, et de chaque compétence dans chaque catégorie
+    # groupe : sur toutes les offres ; liens : sur les offres retenues
     cat_size = Counter(job_cats)
     in_cat = {s: Counter() for s in keep}
-    together = Counter()
     for sk, cat in zip(job_skills, job_cats):
-        items = sorted(sk & keep_set)
-        for s in items:
+        for s in sk & keep_set:
             in_cat[s][cat] += 1
-        for i in range(len(items)):
-            for j in range(i + 1, len(items)):
-                together[(items[i], items[j])] += 1
+    together = Counter()
+    by_title = {s: Counter() for s in keep}
+    for i in idx:
+        items = sorted(job_skills[i] & keep_set)
+        if titles is not None:
+            for s in items:
+                by_title[s][titles[i]] += 1
+        for a in range(len(items)):
+            for b in range(a + 1, len(items)):
+                together[(items[a], items[b])] += 1
 
     def group_of(s):
         # catégorie où la compétence est proportionnellement la plus fréquente
@@ -49,7 +61,12 @@ def skill_network(job_skills, job_cats, top=45, max_links_per_node=3, min_togeth
         degree[b] += 1
 
     groups = sorted({group_of(s) for s in keep})
-    nodes = [{"id": s, "count": freq[s], "group": group_of(s), "degree": degree[s]} for s in keep]
+    nodes = []
+    for s in keep:
+        n = {"id": s, "count": freq[s], "group": group_of(s), "degree": degree[s]}
+        if titles is not None:
+            n["titles"] = [t for t, _ in by_title[s].most_common(3)]
+        nodes.append(n)
     edges = [{"source": a, "target": b, "weight": round(links[(a, b)], 3), "together": together[(a, b)]}
              for a, b in sorted(kept)]
-    return {"nodes": nodes, "edges": edges, "groups": groups}
+    return {"nodes": nodes, "edges": edges, "groups": groups, "categories": categories, "total_jobs": len(idx)}
