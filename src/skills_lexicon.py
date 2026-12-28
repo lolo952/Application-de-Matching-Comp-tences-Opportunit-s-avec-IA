@@ -68,6 +68,55 @@ SKILLS = {
     "erp": ["erp", "odoo"], "secretariat": ["secretariat", "administrative", "executive assistant", "calendar management"],
     "formation": ["formation", "enseignement", "teaching", "training"],
     "communication": ["communication"], "negoce": ["business development", "developpement commercial"],
+    # --- santé, social, éducation ---
+    "soins infirmiers": ["soins infirmiers", "nursing", "infirmier", "infirmiere", "patient care", "soins aux patients"],
+    "pharmacie": ["pharmacie", "pharmaceutical", "pharmacology", "pharmacologie"],
+    "hygiene dentaire": ["dental hygiene", "hygiene dentaire", "soins dentaires", "dental care"],
+    "kinesitherapie": ["physical therapy", "physiotherapy", "kinesitherapie", "reeducation", "rehabilitation"],
+    "psychologie": ["psychologie", "psychology", "counseling", "accompagnement psychologique"],
+    "pediatrie": ["pediatrics", "pediatrie"], "premiers secours": ["first aid", "premiers secours", "cpr"],
+    "veterinaire": ["veterinary", "veterinaire", "animal care"],
+    "travail social": ["social work", "travail social", "case management", "accompagnement social"],
+    "orthophonie": ["speech therapy", "orthophonie", "speech-language"],
+    "pedagogie": ["pedagogie", "pedagogy", "lesson planning", "curriculum", "classroom management", "gestion de classe"],
+    # --- juridique ---
+    "droit": ["droit des affaires", "droit du travail", "droit de la famille", "droit civil", "legal research",
+              "litigation", "contentieux", "family law", "corporate law", "recherche juridique"],
+    "redaction juridique": ["legal writing", "redaction juridique", "contract drafting", "redaction de contrats", "legal documents"],
+    "conformite": ["compliance", "conformite", "regulatory", "reglementation"],
+    # --- finance, RH, administration ---
+    "controle de gestion": ["controle de gestion", "management control", "financial reporting", "budgeting", "budgetisation"],
+    "tresorerie": ["tresorerie", "cash management", "treasury"],
+    "investissement": ["investment analysis", "portfolio management", "gestion de portefeuille", "financial planning",
+                       "financial modeling", "modelisation financiere", "investissement"],
+    "paie": ["paie", "payroll"],
+    "gestion administrative": ["gestion administrative", "office management", "data entry", "saisie de donnees", "classement"],
+    "gestion des talents": ["onboarding", "talent acquisition", "employee relations", "gestion des talents", "integration des collaborateurs"],
+    # --- ventes, marketing ---
+    "gestion de comptes": ["account management", "gestion de comptes", "key account", "grands comptes"],
+    "b2b": ["b2b"], "fidelisation": ["customer retention", "fidelisation", "customer success"],
+    "branding": ["branding", "brand management", "image de marque"],
+    "evenementiel": ["event planning", "evenementiel", "event management", "organisation d'evenements"],
+    "relations presse": ["public relations", "relations presse", "media relations", "relations publiques"],
+    # --- architecture, design ---
+    "architecture": ["architectural design", "conception architecturale", "revit", "sketchup", "archicad"],
+    "design d'interieur": ["interior design", "design d'interieur", "architecture d'interieur", "decoration interieure", "space planning"],
+    "paysagisme": ["landscape design", "paysagisme", "landscape architecture"],
+    "urbanisme": ["urban planning", "urbanisme"],
+    # --- ingénierie, industrie ---
+    "genie civil": ["genie civil", "civil engineering", "structural analysis", "calcul de structures", "btp"],
+    "genie mecanique": ["genie mecanique", "mechanical engineering", "mechanical design", "conception mecanique"],
+    "genie chimique": ["genie chimique", "chemical engineering", "chemical process", "procedes chimiques"],
+    "genie electrique": ["genie electrique", "electrical engineering", "electrical design", "electrotechnique"],
+    "maintenance industrielle": ["maintenance industrielle", "industrial maintenance", "preventive maintenance", "maintenance preventive"],
+    "qualite": ["controle qualite", "quality control", "iso 9001", "quality management", "gestion de la qualite", "haccp"],
+    "lean": ["lean", "six sigma", "amelioration continue", "continuous improvement"],
+    "environnement": ["environmental impact", "environmental assessment", "developpement durable", "sustainability", "hse"],
+    "recherche scientifique": ["laboratory", "laboratoire", "research methods"],  # pas "R&D" : c'est un secteur des CV, pas une competence
+    # --- logistique, planification ---
+    "gestion de stock": ["gestion de stock", "gestion des stocks", "inventory management", "inventory control"],
+    "transport": ["transport logistique", "transportation management", "freight", "fret"],
+    "planification": ["planification", "production planning", "demand planning", "forecasting", "prevision"],
 }
 
 
