@@ -3,7 +3,7 @@
 Deux mesures :
 1. Offres : exactitude en laissant chaque offre de côté, ainsi que toutes les offres de même titre
    (sinon une offre quasi identique dans une autre ville rendrait le test trop facile).
-2. Les 14 CV d'exemple de data/exemples_cv : la catégorie attendue est celle du métier du CV
+2. Les 23 CV d'exemple de data/exemples_cv : la catégorie attendue est celle du métier du CV
    (étiquetée à la main par l'équipe).
 """
 from pathlib import Path
@@ -31,6 +31,16 @@ ATTENDU = {
     "cv_marketing_stage_tanger": "Marketing & Communication",
     "cv_redactrice_web_rabat": "Marketing & Communication",
     "cv_ressources_humaines_agadir": "Ressources humaines & Administration",
+    # 9 CV ajoutés pour couvrir les métiers hors informatique
+    "cv_analyste_financier_casablanca": "Finance & Comptabilité",
+    "cv_architecte_interieur_casablanca": "Design & Création",
+    "cv_charge_clientele_casablanca": "Ventes & Relation client",
+    "cv_enseignante_el_jadida": "Santé, social & éducation",
+    "cv_infirmiere_meknes": "Santé, social & éducation",
+    "cv_ingenieur_civil_marrakech": "Ingénierie & Industrie",
+    "cv_juriste_rabat": "Juridique",
+    "cv_logisticien_tanger": "Gestion de projet & Logistique",
+    "cv_technicien_support_agadir": "Réseaux & Systèmes",
 }
 
 _, jobs = load_data()
