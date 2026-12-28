@@ -4,6 +4,7 @@ Lancer (depuis la racine du projet) :
     uvicorn api:app --app-dir src --reload
 Interface : http://127.0.0.1:8000/   |   Documentation : http://127.0.0.1:8000/docs
 """
+from collections import Counter
 from contextlib import asynccontextmanager
 import io
 from pathlib import Path
@@ -198,21 +199,33 @@ def ask(q: AskIn):
     return state["engine"].ask(q.question, q.cv_text, q.city, q.contracts, q.mobility, q.k)
 
 
+class SkillCount(BaseModel):
+    skill: str
+    count: int
+
+
 class StatsOut(BaseModel):
     jobs: int
     cities: Dict[str, int]
     work_types: Dict[str, int]
+    categories: Dict[str, int]
+    top_skills: List[SkillCount]
     evaluation: dict
 
 
 @app.get("/stats", response_model=StatsOut)
 def stats():
-    """Chiffres du tableau de bord : offres par ville et par contrat, qualité mesurée du classement."""
-    jobs = state["engine"].jobs
+    """Chiffres du tableau de bord : offres par ville, par contrat et par métier,
+    compétences les plus demandées, qualité mesurée du classement."""
+    e = state["engine"]
+    jobs = e.jobs
+    skills = Counter(s for sk in e.job_skills for s in sk)
     return {
         "jobs": len(jobs),
         "cities": {str(k): int(v) for k, v in jobs["city"].value_counts().items()},
         "work_types": {str(k): int(v) for k, v in jobs["work_type"].value_counts().items()},
+        "categories": dict(Counter(e.job_cat).most_common()),
+        "top_skills": [{"skill": s, "count": n} for s, n in skills.most_common(12)],
         "evaluation": EVALUATION,
     }
 
