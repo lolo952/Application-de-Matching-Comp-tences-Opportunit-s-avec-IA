@@ -1204,7 +1204,7 @@ function drawEval(box, ndcg) {
   const best = Math.max(...entries.map((e) => e[1]));
   for (const [label, v] of entries) {
     const row = el("div", "evrow");
-    row.appendChild(el("div", "", label + " : " + String(v).replace(".", ",")));
+    row.appendChild(el("div", "", label + " : " + v.toFixed(3).replace(".", ",")));
     const bar = el("div", "evbar"); const fill = el("i", v === best ? "best" : "");
     fill.style.width = Math.round(v * 100) + "%";
     bar.appendChild(fill); row.appendChild(bar); box.appendChild(row);
