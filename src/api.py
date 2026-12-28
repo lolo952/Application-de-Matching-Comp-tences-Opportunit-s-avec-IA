@@ -218,7 +218,12 @@ def stats():
 
 
 @app.get("/graph/skills")
-def graph_skills(top: int = Query(45, ge=10, le=100)):
-    """Réseau des compétences du marché : nœuds = compétences, liens = compétences demandées ensemble."""
+def graph_skills(top: int = Query(45, ge=10, le=100), category: Optional[str] = Query(None, max_length=80)):
+    """Réseau des compétences du marché : nœuds = compétences, liens = compétences demandées ensemble.
+
+    category : limite le réseau aux offres d'une catégorie de métier (ex. « Juridique »)."""
     e = state["engine"]
-    return skill_network(e.job_skills, e.job_cat, top=top)
+    if category and category not in set(e.job_cat):
+        raise HTTPException(status_code=422, detail="Catégorie de métier inconnue.")
+    titles = list(e.jobs["title"]) if hasattr(e.jobs, "columns") else None
+    return skill_network(e.job_skills, e.job_cat, top=top, category=category or None, titles=titles)
