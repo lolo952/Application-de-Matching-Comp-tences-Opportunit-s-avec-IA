@@ -109,6 +109,9 @@ def test_stats(client):
     assert d["cities"] == {"Rabat": 2, "Fes": 1}
     assert d["work_types"] == {"Full-Time": 2, "Intern": 1}
     assert d["evaluation"]["nb_cv"] == 30
+    assert d["categories"] == {"Informatique & Données": 3}
+    assert d["top_skills"][0] == {"skill": "python", "count": 3}
+    assert {x["skill"] for x in d["top_skills"]} == {"python", "sql", "docker"}
 
 
 def test_classify_cv(client):

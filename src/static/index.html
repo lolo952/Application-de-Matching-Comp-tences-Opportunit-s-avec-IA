@@ -24,7 +24,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .shell{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);border-right:1px solid var(--line);padding:32px 36px 28px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+aside{background:var(--side);border-right:1px solid var(--line);padding:32px 24px 28px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:46px}
 .mark{width:60px;height:60px;border-radius:16px;background:var(--violet);display:grid;place-items:center;box-shadow:0 8px 28px rgba(108,92,231,.45);color:#fff}
 .mark svg.i{width:30px;height:30px}
@@ -32,7 +32,7 @@ aside{background:var(--side);border-right:1px solid var(--line);padding:32px 36p
 .brand h1 em{font-style:normal;color:var(--lav)}.brand h1 b{color:var(--gold);font-weight:600}
 .navlabel{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 nav{display:flex;flex-direction:column;gap:8px}
-nav button{display:flex;align-items:center;gap:14px;padding:15px 18px;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer;text-align:left;font-size:17px}
+nav button{display:flex;align-items:center;gap:12px;padding:14px 14px;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer;text-align:left;font-size:16px;white-space:nowrap}
 nav button:hover{background:rgba(255,255,255,.04);color:var(--txt)}
 nav button.active{background:rgba(108,92,231,.28);color:#c9c0ff}
 nav .badge{margin-left:auto;background:rgba(255,255,255,.09);border-radius:99px;padding:1px 9px;font-size:12px;color:var(--txt)}
@@ -138,6 +138,16 @@ h2.page{font-family:var(--serif);font-weight:400;font-size:52px;margin:0 0 8px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;margin-bottom:28px}
 .filters label{display:block;margin-bottom:8px;color:var(--muted);font-size:13px}
 .two{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;margin-top:56px}
+.two + .two{margin-top:32px;align-items:start}
+.steps{list-style:none;counter-reset:st;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;column-gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.steps li::before{content:counter(st);grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(108,92,231,.18);color:var(--lav);font-weight:700}
+.steps b{font-size:16px}.steps span{color:var(--muted);font-size:14px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:4px 12px;align-items:center;width:100%;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer;padding:7px 8px;border-radius:10px;font-size:14px}
+.hb:hover{background:rgba(255,255,255,.04)}
+.hb .hbar{display:block;grid-column:1 / -1;height:8px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}
+.hb .hbar i{display:block;height:100%;background:#4a52a0;border-radius:9px}.hb:hover .hbar i{background:var(--lav)}
+.hb .n{color:var(--muted);text-align:right}
 .donutwrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .legend{font-size:14px;color:var(--muted);display:grid;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px}
 .evrow{margin:12px 0}.evbar{height:10px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-top:6px}
@@ -171,6 +181,7 @@ svg.graph circle{cursor:grab}
 .gchips{display:flex;flex-wrap:wrap;gap:8px}
 .gchip{border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px}
 .gchip:hover{border-color:var(--lav)}
+.gchip.mine{border-color:rgba(79,209,165,.6);color:var(--green)}
 .glearn{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
 .modalback{position:fixed;inset:0;background:rgba(5,7,24,.78);z-index:50;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:40px 20px}
 .modalbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;width:100%;max-width:1040px;padding:32px 34px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -337,7 +348,11 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
         </div>
         <div class="samples">Un profil exemple
           <div><button type="button" class="chip" data-sample="web">Développeuse web <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
-          <button type="button" class="chip" data-sample="data">Data analyst <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+          <button type="button" class="chip" data-sample="data">Data analyst <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="sante">Infirmière <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="droit">Juriste <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="compta">Comptable <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="logistique">Logisticien <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
         </div>
       </div>
 
@@ -345,12 +360,24 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
         <div class="sech"><h3>Les opportunités à explorer</h3><span id="dash-sub">Au Maroc</span></div>
         <div id="dash-last"></div>
         <div style="margin-top:22px" id="dash-more" hidden><button type="button" class="btn" id="dash-full">Voir la liste complète<svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+        <ol class="steps" id="dash-steps">
+          <li><b>Importez votre CV</b><span>PDF ou texte, puis « Analyser mon CV ». Pas de CV sous la main ? Essayez un profil exemple.</span></li>
+          <li><b>Vérifiez votre profil</b><span>Compétences, ville et contrats détectés : corrigez-les si besoin, puis lancez la recherche.</span></li>
+          <li><b>Explorez vos offres</b><span>Score expliqué, compétences qui manquent, questions à l'assistant et carte des compétences.</span></li>
+        </ol>
       </div>
     </div>
 
     <div class="two">
       <div class="card"><div class="sech" style="margin-bottom:16px"><h3 style="font-size:28px">Offres par ville</h3></div><div class="donutwrap" id="donut"></div></div>
       <div class="card"><div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Qualité du classement</h3><span>NDCG@5</span></div><div id="evalbars"></div><p class="msg" id="evalnote"></p></div>
+    </div>
+
+    <div class="two">
+      <div class="card"><div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Offres par métier</h3><span>11 catégories</span></div>
+        <p class="gnote" style="margin:0 0 14px">Cliquez sur un métier pour voir ses compétences sur la carte.</p><div id="dash-cats"></div></div>
+      <div class="card"><div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Compétences les plus demandées</h3><span>Toutes les offres</span></div>
+        <p class="gnote" style="margin:0 0 14px">Nombre d'offres qui demandent chaque compétence. <span id="dash-skills-note"></span></p><div class="gchips" id="dash-skills"></div></div>
     </div>
   </section>
 
@@ -564,6 +591,10 @@ async function checkApi() {
 const SAMPLES = {
   web: "Développeuse web basée à Rabat, 3 ans d'expérience. Je conçois des applications avec Python, Django, JavaScript, React, HTML, CSS et SQL. J'utilise Git et Docker au quotidien et je travaille en méthode agile.",
   data: "Data analyst à Casablanca. Analyse de données avec Python, SQL, Excel et Power BI. Statistiques, machine learning avec scikit-learn, tableaux de bord et reporting pour la direction commerciale.",
+  sante: "Infirmière diplômée à Meknès, 4 ans d'expérience en service de médecine et aux urgences. Soins infirmiers, soins aux patients, premiers secours, pédiatrie, suivi des dossiers patients et travail en équipe.",
+  droit: "Juriste d'entreprise à Rabat, 5 ans d'expérience. Droit des affaires, droit du travail, rédaction de contrats, recherche juridique, conformité et suivi des contentieux.",
+  compta: "Comptable à Fès, 5 ans d'expérience en comptabilité générale, paie et gestion financière. Fiscalité, facturation, budget, reporting et analyse financière avec Excel et Sage.",
+  logistique: "Responsable logistique à Tanger, 7 ans d'expérience en entrepôt. Gestion des stocks, supply chain, achats, transport logistique, planification et prévision de la demande, ERP et Excel.",
 };
 document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
   $("cvtext").value = SAMPLES[b.dataset.sample];
@@ -1204,7 +1235,7 @@ function drawEval(box, ndcg) {
   const best = Math.max(...entries.map((e) => e[1]));
   for (const [label, v] of entries) {
     const row = el("div", "evrow");
-    row.appendChild(el("div", "", label + " : " + String(v).replace(".", ",")));
+    row.appendChild(el("div", "", label + " : " + v.toFixed(3).replace(".", ",")));
     const bar = el("div", "evbar"); const fill = el("i", v === best ? "best" : "");
     fill.style.width = Math.round(v * 100) + "%";
     bar.appendChild(fill); row.appendChild(bar); box.appendChild(row);
@@ -1233,8 +1264,10 @@ function renderDash() {
     $("evalnote").textContent = "Mesuré sur " + stats.evaluation.nb_cv + " CV et " + stats.evaluation.nb_paires +
       " paires CV-offre notées (notes attribuées par une IA, un seul annotateur).";
   }
+  if (stats && stats.categories) renderMarket();
   const last = state.jobs.slice(0, 3);
   $("dash-more").hidden = !hasSearch;
+  $("dash-steps").hidden = hasSearch;
   $("dash-sub").textContent = hasSearch ? "Vos meilleures offres" : "Au Maroc";
   if (hasSearch) {
     $("dash-last").replaceChildren(buildCards(last));
@@ -1246,6 +1279,40 @@ function renderDash() {
 }
 async function loadStats() {
   try { const r = await fetch("/stats"); if (r.ok) { stats = await r.json(); renderDash(); } } catch (e) { /* l'API sera rejoignable plus tard */ }
+}
+
+// Offres par métier (barres cliquables) et compétences les plus demandées (pastilles cliquables)
+function renderMarket() {
+  const cats = Object.entries(stats.categories);
+  const max = Math.max(...cats.map((c) => c[1]), 1);
+  $("dash-cats").replaceChildren(...cats.map(([c, n]) => {
+    const b = el("button", "hb"); b.type = "button"; b.title = "Voir les compétences de ce métier sur la carte";
+    const bar = el("span", "hbar"); const fill = el("i"); fill.style.width = Math.round(100 * n / max) + "%"; bar.append(fill);
+    b.append(el("span", "", c), el("span", "n", String(n)), bar);
+    b.addEventListener("click", () => openGraph({ category: c }));
+    return b;
+  }));
+  const mine = mySkills();
+  $("dash-skills").replaceChildren(...stats.top_skills.map((x) => {
+    const has = mine.has(x.skill);
+    const b = el("button", "gchip" + (has ? " mine" : ""), (has ? "✓ " : "") + x.skill + " · " + x.count);
+    b.type = "button"; b.title = "Voir cette compétence sur la carte";
+    b.addEventListener("click", () => openGraph({ skill: x.skill }));
+    return b;
+  }));
+  $("dash-skills-note").textContent = mine.size ? "Les compétences cochées sont dans votre CV." : "";
+}
+
+// Ouvre la carte des compétences sur un métier ou sur une compétence.
+let pendingSkill = "";
+function openGraph(o) {
+  const sel = $("g-cat"), cat = o.category || "";
+  if (cat && ![...sel.options].some((x) => x.value === cat)) { const opt = el("option", "", cat); opt.value = cat; sel.appendChild(opt); }
+  sel.value = cat;
+  pendingSkill = o.skill || "";
+  if (pendingSkill) $("g-find").value = pendingSkill;
+  showView("graphs");
+  $("g-cat").closest(".card").scrollIntoView({ block: "start" });   // va directement à la carte du marché
 }
 
 $("hero-cta").addEventListener("click", () => { $("cvtext").scrollIntoView({ behavior: "smooth", block: "center" }); $("cvtext").focus({ preventScroll: true }); });
@@ -1562,9 +1629,8 @@ async function renderSkillGraph() {
     const r = await fetch("/graph/skills?" + q.toString());
     if (!r.ok) throw new Error("Erreur " + r.status);
     const g = await r.json();
-    if ($("g-cat").options.length === 1) {
-      for (const c of g.categories || []) { const o = el("option", "", c); o.value = c; $("g-cat").appendChild(o); }
-    }
+    const have = new Set([...$("g-cat").options].map((o) => o.value));
+    for (const c of g.categories || []) if (!have.has(c)) { const o = el("option", "", c); o.value = c; $("g-cat").appendChild(o); }
     showFiche(null);
     if (!g.nodes.length) {
       msg.textContent = "Pas assez de données pour dessiner le réseau.";
@@ -1673,7 +1739,8 @@ function findSkill() {
 function renderGraphs() {
   renderMatchGraph();
   const key = [$("g-top").value, $("g-cat").value, $("g-mine").checked, [...mySkills()].sort().join(",")].join("|");
-  if (key !== skillGraphKey) renderSkillGraph();
+  const ready = key !== skillGraphKey ? renderSkillGraph() : Promise.resolve();
+  ready.then(() => { if (pendingSkill) { pendingSkill = ""; findSkill(); } });
 }
 $("g-missing").addEventListener("change", renderMatchGraph);
 for (const id of ["g-top", "g-cat", "g-mine"]) $(id).addEventListener("change", renderSkillGraph);
