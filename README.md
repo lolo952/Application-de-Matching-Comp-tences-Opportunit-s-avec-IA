@@ -95,7 +95,7 @@ La qualité du classement est mesurée avec le NDCG@5 sur 30 CV et 299 paires CV
 
 | Méthode | NDCG@5 |
 | --- | --- |
-| Score hybride (poids des compétences 0,1) | 0,730 |
+| Score hybride (poids des compétences 0,1) | 0,728 |
 | Similarité sémantique seule | 0,679 |
 | Compétences seules | 0,656 |
 | Classement aléatoire | 0,453 |
@@ -124,7 +124,7 @@ Les tests couvrent l'extraction de compétences, l'analyse d'un CV, le filtre vi
 ## Limites connues
 
 - **Évaluation fragile** : les notes des 30 CV ont été attribuées par une IA, avec un seul annotateur, et non par des personnes. Elles doivent être validées par un humain avant de tirer des conclusions fermes. L'évaluation ne reclasse que les 10 offres candidates de chaque CV.
-- **Gain du score hybride modeste** : 0,730 contre 0,679 pour la similarité seule, mesuré sur les mêmes 299 paires notées par une IA.
+- **Gain du score hybride modeste** : 0,728 contre 0,679 pour la similarité seule, mesuré sur les mêmes 299 paires notées par une IA.
 - **Dictionnaire de compétences incomplet** : environ 160 compétences, élargi aux métiers hors informatique (santé, droit, génie civil, logistique, finance, design…), mais pas à tous les métiers. Certains mots courants (par exemple « formation ») peuvent être détectés à tort.
 - **CV PDF scannés non lus** : un PDF est lu seulement s'il contient du texte (un PDF scanné, qui n'est qu'une image, est refusé). La ville est détectée parmi 10 villes du jeu de données, et les contrats sont à cocher à la main.
 - **Offres fixes** : environ 957 offres issues d'un jeu de données, sans mise à jour ni dates de clôture.

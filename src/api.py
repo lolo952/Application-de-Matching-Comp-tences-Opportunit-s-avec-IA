@@ -24,9 +24,9 @@ EVALUATION = {
     "nb_cv": 30,
     "nb_paires": 299,
     "ndcg": {
-        "Score hybride (alpha 0,1)": 0.693,
+        "Score hybride (alpha 0,1)": 0.728,
         "Similarité sémantique seule": 0.679,
-        "Compétences seules": 0.614,
+        "Compétences seules": 0.656,
         "Classement aléatoire": 0.453,
     },
 }
@@ -218,7 +218,12 @@ def stats():
 
 
 @app.get("/graph/skills")
-def graph_skills(top: int = Query(45, ge=10, le=100)):
-    """Réseau des compétences du marché : nœuds = compétences, liens = compétences demandées ensemble."""
+def graph_skills(top: int = Query(45, ge=10, le=100), category: Optional[str] = Query(None, max_length=80)):
+    """Réseau des compétences du marché : nœuds = compétences, liens = compétences demandées ensemble.
+
+    category : limite le réseau aux offres d'une catégorie de métier (ex. « Juridique »)."""
     e = state["engine"]
-    return skill_network(e.job_skills, e.job_cat, top=top)
+    if category and category not in set(e.job_cat):
+        raise HTTPException(status_code=422, detail="Catégorie de métier inconnue.")
+    titles = list(e.jobs["title"]) if hasattr(e.jobs, "columns") else None
+    return skill_network(e.job_skills, e.job_cat, top=top, category=category or None, titles=titles)

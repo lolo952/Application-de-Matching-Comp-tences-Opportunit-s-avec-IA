@@ -43,3 +43,9 @@ def test_secteur_r_et_d_n_est_pas_une_competence():
     # « R&D » et « Recherche et développement » sont des secteurs cochés dans les CV, pas des compétences
     assert "recherche scientifique" not in extract("Informatique, nouvelles technologies R&D, gestion de projets")
     assert "recherche scientifique" not in extract("secteurs d'activité : Recherche et développement")
+
+
+def test_counseling_n_est_pas_de_la_psychologie():
+    # dans les offres juridiques, « counseling » veut dire conseil au client
+    assert "psychologie" not in extract("Provide legal counseling to clients in family law")
+    assert "psychologie" in extract("Psychologist with a degree in clinical psychology")

@@ -165,6 +165,13 @@ def test_graph_skills(client):
     assert {n["id"] for n in g["nodes"]} == {"python", "sql", "docker"}
     assert all(e["source"] != e["target"] for e in g["edges"])
     assert g["groups"] == ["Informatique & Données"]
+    assert g["categories"] == ["Informatique & Données"] and g["total_jobs"] == 3
+
+
+def test_graph_skills_filtre_par_metier(client):
+    r = client.get("/graph/skills", params={"top": 10, "category": "Informatique & Données"})
+    assert r.status_code == 200 and r.json()["total_jobs"] == 3
+    assert client.get("/graph/skills", params={"category": "Cuisine"}).status_code == 422
 
 
 def test_match_detail(client):
