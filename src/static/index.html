@@ -88,7 +88,7 @@ main{min-width:0}
 .drop input{display:none}
 .or{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:14px;margin:26px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-textarea,input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt)}
+textarea,input[type=text],input[type=search],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt)}
 textarea{min-height:190px;resize:vertical}
 textarea::placeholder,input::placeholder{color:#6d749f}
 select option{background:var(--surface);color:var(--txt)}
@@ -152,6 +152,26 @@ svg.graph circle{cursor:grab}
 .glegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--muted);font-size:13px}
 .glegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .gnote{color:var(--muted);font-size:14px}
+.gtools{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:3}
+.gtools button{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--txt);cursor:pointer;font-size:17px;line-height:1}
+.gtools button:hover{background:#232a63}
+.graphbox:fullscreen{display:flex;align-items:center;justify-content:center;border-radius:0}
+.graphbox:fullscreen svg.graph{width:auto;height:100vh;max-width:100vw}
+.gctrl{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;align-items:flex-end}
+.gctrl > div{min-width:200px}.gctrl .grow{flex:1;min-width:240px}
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.gwrap.withfiche{grid-template-columns:minmax(0,1fr) 300px}
+@media (max-width:1100px){.gwrap.withfiche{grid-template-columns:minmax(0,1fr)}}
+.gfiche{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:14px;align-self:start}
+.gfiche .fhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gfiche h4{font-family:var(--serif);font-weight:500;font-size:28px;margin:0 0 8px;line-height:1.1}
+.gfiche p{margin:0 0 10px}.gfiche ul{margin:0;padding-left:18px;color:var(--muted)}
+.gfiche .fmiss{color:var(--orange)}
+.flab{color:var(--muted);font-size:12.5px;margin:14px 0 8px!important}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchip{border:1px solid var(--line);background:var(--bg);color:var(--txt);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px}
+.gchip:hover{border-color:var(--lav)}
+.glearn{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
 .modalback{position:fixed;inset:0;background:rgba(5,7,24,.78);z-index:50;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:40px 20px}
 .modalbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;width:100%;max-width:1040px;padding:32px 34px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .mhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}
@@ -437,7 +457,7 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
 
     <div class="card" style="margin-bottom:28px">
       <div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Mon CV et mes offres</h3><span>Après une recherche</span></div>
-      <p class="gnote" style="margin:0 0 14px">Au centre, votre CV. Autour, les offres proposées : plus une offre est proche du CV et grosse, plus son score est haut. Les compétences vertes sont celles que votre CV a déjà ; les compétences orange sont celles qui manquent.</p>
+      <p class="gnote" style="margin:0 0 14px">Au centre, votre CV. Autour, les offres proposées : plus une offre est proche du CV et grosse, plus son score est haut. Les compétences vertes sont celles que votre CV a déjà ; les compétences orange sont celles qui manquent. Utilisez les boutons en haut à droite pour zoomer, passer en plein écran ou télécharger l'image.</p>
       <div class="checks" style="margin-bottom:14px"><label><input type="checkbox" id="g-missing" checked> Afficher les compétences manquantes</label></div>
       <div id="g-match-empty" class="vide">Aucune recherche pour l'instant. Importez votre CV, puis lancez la recherche pour voir cette carte.</div>
       <div id="g-match" class="graphbox" hidden></div>
@@ -445,12 +465,22 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
     </div>
 
     <div class="card">
-      <div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Les compétences du marché</h3><span>Toutes les offres</span></div>
-      <p class="gnote" style="margin:0 0 14px">Chaque point est une compétence ; deux compétences sont reliées quand les offres les demandent souvent ensemble. La taille montre combien d'offres la demandent, la couleur montre le métier où elle est la plus fréquente.</p>
-      <div style="margin-bottom:14px;max-width:280px"><label class="l" for="g-top">Nombre de compétences</label><select id="g-top"><option>30</option><option selected>45</option><option>60</option></select></div>
-      <div id="g-skills-msg" class="msg"></div>
-      <div id="g-skills" class="graphbox" hidden></div>
+      <div class="sech" style="margin-bottom:10px"><h3 style="font-size:28px">Les compétences du marché</h3><span>Toutes les offres ou un métier</span></div>
+      <p class="gnote" style="margin:0 0 14px">Chaque point est une compétence ; deux compétences sont reliées quand les offres les demandent souvent ensemble. La taille montre combien d'offres la demandent, la couleur montre le métier où elle est la plus fréquente. Cliquez sur une compétence pour ouvrir sa fiche.</p>
+      <div class="gctrl">
+        <div><label class="l" for="g-cat">Métier</label><select id="g-cat"><option value="">Tous les métiers</option></select></div>
+        <div><label class="l" for="g-top">Nombre de compétences</label><select id="g-top"><option>30</option><option selected>45</option><option>60</option><option>80</option></select></div>
+        <div class="grow"><label class="l" for="g-find">Chercher une compétence</label><input type="search" id="g-find" list="g-find-list" placeholder="ex. python, droit, soins infirmiers" autocomplete="off"><datalist id="g-find-list"></datalist></div>
+      </div>
+      <div class="checks" style="margin-bottom:14px"><label><input type="checkbox" id="g-mine" checked> Entourer en vert les compétences de mon CV</label></div>
+      <div id="g-skills-msg" class="msg" role="status"></div>
+      <div id="g-wrap" class="gwrap">
+        <div id="g-skills" class="graphbox" hidden></div>
+        <div id="g-fiche" class="gfiche" hidden></div>
+      </div>
       <div class="glegend" id="g-skills-legend"></div>
+      <div id="g-learn" class="glearn" hidden></div>
+      <p class="gnote" style="margin:12px 0 0">Zoom : boutons − et + ou Ctrl + molette. Glissez le fond pour vous déplacer, glissez un point pour le déplacer.</p>
     </div>
   </section>
 
@@ -1227,16 +1257,22 @@ function legendRow(box, items) {
   box.replaceChildren();
   for (const it of items) {
     const s = el("span");
-    const dot = el("i"); dot.style.background = it.color;
+    const dot = el("i");
+    if (it.ring) { dot.style.background = "transparent"; dot.style.boxShadow = "0 0 0 2px " + it.ring + " inset"; }
+    else dot.style.background = it.color;
     s.append(dot, it.label);
     box.appendChild(s);
   }
 }
 
-// Dessine un graphe : nodes {id,label,r,color,showLabel,tip,fx,fy}, edges {s,t,w,d,width}. Mise en page par forces, nœuds déplaçables.
-function drawGraph(box, nodes, edges, label) {
+// Dessine un graphe : nodes {id,label,r,color,showLabel,tip,fx,fy}, edges {s,t,w,d,width}. Mise en page par forces.
+// Nœuds déplaçables ; zoom (boutons, ou Ctrl + molette), déplacement en glissant le fond, plein écran, export en image.
+// opts : { onSelect(id|null), ring: Set d'identifiants à entourer, file: nom de l'image exportée }.
+function drawGraph(box, nodes, edges, label, opts) {
+  opts = opts || {};
   box.replaceChildren();
   const W = 960, H = 560;
+  const vb = { x: 0, y: 0, w: W, h: H };
   const root = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "graph", role: "img", "aria-label": label });
   const gE = svgEl("g", {}), gN = svgEl("g", {});
   root.append(gE, gN);
@@ -1256,20 +1292,21 @@ function drawGraph(box, nodes, edges, label) {
     (nb[l.s.id] = nb[l.s.id] || new Set()).add(l.t.id);
     (nb[l.t.id] = nb[l.t.id] || new Set()).add(l.s.id);
   }
+  const ring = opts.ring || new Set();
 
   const lineEls = links.map((l) => {
     const ln = svgEl("line", { stroke: "#a99bff", "stroke-opacity": "0.35", "stroke-width": String(l.width) });
     gE.appendChild(ln); return ln;
   });
-  const nodeEls = nodes.map((n) => {
-    const g = svgEl("g", {});
-    const c = svgEl("circle", { r: String(n.r), fill: n.color, stroke: "#0a0d29", "stroke-width": "1.5" });
+  nodes.forEach((n) => {
+    const g = svgEl("g", { "data-id": n.id });
+    const mine = ring.has(n.id);
+    const c = svgEl("circle", { r: String(n.r), fill: n.color, stroke: mine ? "#4fd1a5" : "#0a0d29", "stroke-width": mine ? "3.5" : "1.5" });
     const t = svgEl("text", { "text-anchor": "middle", dy: String(-n.r - 4) });
     t.textContent = n.label.length > 30 ? n.label.slice(0, 29) + "…" : n.label;
     t.style.display = n.showLabel ? "" : "none";
     g.append(c, t); gN.appendChild(g);
-    n.g = g; n.t = t;
-    return g;
+    n.g = g; n.c = c; n.t = t;
   });
 
   function render() {
@@ -1318,21 +1355,75 @@ function drawGraph(box, nodes, edges, label) {
   function wake(a) { alpha = Math.max(alpha, a); if (!raf && !calme) raf = requestAnimationFrame(loop); }
   if (!calme) { alpha = 0.3; wake(0.3); }
 
-  // survol : met en avant un nœud et ses voisins
-  function focus(n) {
+  // ----- zoom et déplacement de la vue -----
+  function applyView() { root.setAttribute("viewBox", vb.x.toFixed(1) + " " + vb.y.toFixed(1) + " " + vb.w.toFixed(1) + " " + vb.h.toFixed(1)); }
+  function clampView() {
+    vb.x = Math.min(Math.max(vb.x, 0), W - vb.w);
+    vb.y = Math.min(Math.max(vb.y, 0), H - vb.h);
+  }
+  function zoomAt(factor, cx, cy) {
+    const w = Math.min(W, Math.max(W / 6, vb.w * factor)), h = w * H / W;
+    vb.x = cx - (cx - vb.x) * (w / vb.w); vb.y = cy - (cy - vb.y) * (h / vb.h);
+    vb.w = w; vb.h = h; clampView(); applyView();
+  }
+  function toSvg(ev) {
+    const r = root.getBoundingClientRect();
+    return { x: vb.x + ((ev.clientX - r.left) / r.width) * vb.w, y: vb.y + ((ev.clientY - r.top) / r.height) * vb.h };
+  }
+  function reset() { vb.x = 0; vb.y = 0; vb.w = W; vb.h = H; applyView(); }
+  function centerOn(n) {
+    vb.w = Math.min(vb.w, W / 2); vb.h = vb.w * H / W;
+    vb.x = n.x - vb.w / 2; vb.y = n.y - vb.h / 2; clampView(); applyView();
+  }
+  root.addEventListener("wheel", (ev) => {
+    if (!ev.ctrlKey && document.fullscreenElement !== box) return;   // sinon la molette fait défiler la page
+    ev.preventDefault();
+    const p = toSvg(ev);
+    zoomAt(ev.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y);
+  }, { passive: false });
+  let pan = null;
+  root.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest("g[data-id]")) return;
+    pan = { x: ev.clientX, y: ev.clientY, vx: vb.x, vy: vb.y, moved: false };
+    root.setPointerCapture(ev.pointerId);
+  });
+  root.addEventListener("pointermove", (ev) => {
+    if (!pan) return;
+    const r = root.getBoundingClientRect();
+    const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) pan.moved = true;
+    vb.x = pan.vx - (dx / r.width) * vb.w; vb.y = pan.vy - (dy / r.height) * vb.h;
+    clampView(); applyView();
+  });
+  root.addEventListener("pointerup", () => {
+    if (pan && !pan.moved) select(null);   // un clic sur le fond désélectionne
+    pan = null;
+  });
+
+  // ----- survol et sélection : met en avant un nœud et ses voisins -----
+  let selected = null, hovered = null;
+  function focus() {
+    const n = hovered || selected;
     nodes.forEach((m) => {
       const on = !n || m === n || (nb[n.id] && nb[n.id].has(m.id));
       m.g.style.opacity = on ? "1" : "0.15";
       m.t.style.display = (m.showLabel || (n && on)) ? "" : "none";
+      m.c.setAttribute("stroke", m === selected ? "#f4b942" : (ring.has(m.id) ? "#4fd1a5" : "#0a0d29"));
+      m.c.setAttribute("stroke-width", m === selected || ring.has(m.id) ? "3.5" : "1.5");
     });
     links.forEach((l, i) => {
       const on = !n || l.s === n || l.t === n;
       lineEls[i].setAttribute("stroke-opacity", on ? (n ? "0.8" : "0.35") : "0.05");
     });
   }
+  function select(id) {
+    selected = id ? byId[id] || null : null;
+    focus();
+    if (opts.onSelect) opts.onSelect(selected ? selected.id : null);
+  }
   nodes.forEach((n) => {
     n.g.addEventListener("pointerenter", () => {
-      focus(n);
+      hovered = n; focus();
       tip.textContent = n.tip || n.label; tip.hidden = false;
     });
     n.g.addEventListener("pointermove", (ev) => {
@@ -1340,19 +1431,74 @@ function drawGraph(box, nodes, edges, label) {
       tip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 220) + "px";
       tip.style.top = (ev.clientY - r.top + 14) + "px";
     });
-    n.g.addEventListener("pointerleave", () => { if (!n.drag) { focus(null); tip.hidden = true; } });
+    n.g.addEventListener("pointerleave", () => { if (!n.drag) { hovered = null; focus(); tip.hidden = true; } });
     n.g.addEventListener("pointerdown", (ev) => {
-      n.drag = true; n.g.setPointerCapture(ev.pointerId); ev.preventDefault();
+      n.drag = true; n.moved = false; n.g.setPointerCapture(ev.pointerId); ev.preventDefault();
     });
     n.g.addEventListener("pointermove", (ev) => {
       if (!n.drag) return;
-      const r = root.getBoundingClientRect();
-      n.x = Math.min(W - n.r, Math.max(n.r, ((ev.clientX - r.left) / r.width) * W));
-      n.y = Math.min(H - n.r, Math.max(n.r, ((ev.clientY - r.top) / r.height) * H));
+      const p = toSvg(ev);
+      if (Math.abs(p.x - n.x) + Math.abs(p.y - n.y) > 2) n.moved = true;
+      n.x = Math.min(W - n.r, Math.max(n.r, p.x));
+      n.y = Math.min(H - n.r, Math.max(n.r, p.y));
       wake(0.35); if (calme) render();
     });
-    n.g.addEventListener("pointerup", () => { n.drag = false; });
+    n.g.addEventListener("pointerup", () => {
+      n.drag = false;
+      if (!n.moved) select(selected === n ? null : n.id);   // un clic sans déplacement sélectionne
+    });
   });
+
+  // ----- barre d'outils -----
+  const bar = el("div", "gtools");
+  function tool(text, title, fn) {
+    const b = el("button", "", text);
+    b.type = "button"; b.title = title; b.setAttribute("aria-label", title);
+    b.addEventListener("click", fn); bar.appendChild(b); return b;
+  }
+  tool("−", "Dézoomer", () => zoomAt(1.25, vb.x + vb.w / 2, vb.y + vb.h / 2));
+  tool("+", "Zoomer", () => zoomAt(0.8, vb.x + vb.w / 2, vb.y + vb.h / 2));
+  tool("⟲", "Vue entière", reset);
+  if (box.requestFullscreen) {
+    const fs = tool("⛶", "Plein écran", () => {
+      if (document.fullscreenElement === box) document.exitFullscreen(); else box.requestFullscreen().catch(() => {});
+    });
+    box.addEventListener("fullscreenchange", () => { fs.title = document.fullscreenElement === box ? "Quitter le plein écran" : "Plein écran"; });
+  }
+  tool("⤓", "Télécharger l'image (PNG)", () => exportPng(root, vb, opts.file || "carte.png"));
+  box.appendChild(bar);
+
+  return {
+    select(id) { select(id); if (selected) centerOn(selected); },
+    has(id) { return Boolean(byId[id]); },
+  };
+}
+
+// Exporte la vue actuelle du graphe en image PNG (fond et textes recopiés en dur, sans CSS).
+function exportPng(root, vb, file) {
+  const W = 1920, H = Math.round(W * vb.h / vb.w);
+  const clone = root.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", W); clone.setAttribute("height", H);
+  clone.insertBefore(svgEl("rect", { x: vb.x, y: vb.y, width: vb.w, height: vb.h, fill: "#0a0d29" }), clone.firstChild);
+  clone.querySelectorAll("text").forEach((t) => {
+    if (t.style.display === "none") { t.remove(); return; }
+    Object.entries({ fill: "#f2f3ff", "font-size": "11", "font-family": "Arial, sans-serif", stroke: "#0a0d29",
+      "stroke-width": "3", "paint-order": "stroke" }).forEach(([k, v]) => t.setAttribute(k, v));
+  });
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml;charset=utf-8" }));
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    c.getContext("2d").drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+    c.toBlob((b) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b); a.download = file; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, "image/png");
+  };
+  img.src = url;
 }
 
 function renderMatchGraph() {
@@ -1394,43 +1540,145 @@ function renderMatchGraph() {
   if (showMissing) items.push({ color: "#ff9d6c", label: "Compétence manquante" });
   for (const c of cities) items.push({ color: cityColor[c], label: "Offre à " + c });
   legendRow($("g-match-legend"), items);
-  drawGraph(box, nodes, edges, "Réseau entre votre CV, les offres proposées et les compétences");
+  drawGraph(box, nodes, edges, "Réseau entre votre CV, les offres proposées et les compétences", { file: "carte-mon-cv.png" });
 }
 
+// Compétences de mon CV (champ « Compétences » du profil), écrites comme dans le dictionnaire.
+function mySkills() {
+  const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  return new Set(($("skills").value || "").split(/[,;\n]+/).map(norm).filter(Boolean));
+}
+
+let skillGraph = null, skillData = null, skillGraphKey = "";
 async function renderSkillGraph() {
   const msg = $("g-skills-msg"), box = $("g-skills");
+  const cat = $("g-cat").value, top = $("g-top").value;
+  const mine = mySkills(), ringOn = $("g-mine").checked;
+  skillGraphKey = [top, cat, ringOn, [...mine].sort().join(",")].join("|");
   msg.textContent = "Chargement du réseau…";
   try {
-    const r = await fetch("/graph/skills?top=" + $("g-top").value);
+    const q = new URLSearchParams({ top: top });
+    if (cat) q.set("category", cat);
+    const r = await fetch("/graph/skills?" + q.toString());
     if (!r.ok) throw new Error("Erreur " + r.status);
     const g = await r.json();
-    if (!g.nodes.length) { msg.textContent = "Pas assez de données pour dessiner le réseau."; box.hidden = true; return; }
+    if ($("g-cat").options.length === 1) {
+      for (const c of g.categories || []) { const o = el("option", "", c); o.value = c; $("g-cat").appendChild(o); }
+    }
+    showFiche(null);
+    if (!g.nodes.length) {
+      msg.textContent = "Pas assez de données pour dessiner le réseau.";
+      box.hidden = true; $("g-learn").hidden = true; $("g-skills-legend").replaceChildren(); return;
+    }
+    skillData = g;
     const gc = {};
     g.groups.forEach((n, i) => { gc[n] = PALETTE[i % PALETTE.length]; });
     const maxC = Math.max(...g.nodes.map((n) => n.count), 1);
     const nodes = g.nodes.map((n) => ({
       id: n.id, label: n.id, r: 6 + 16 * Math.sqrt(n.count / maxC), color: gc[n.group],
-      showLabel: n.count / maxC > 0.3 || n.degree >= 4,
-      tip: n.id + " · demandée dans " + n.count + " offres · métier : " + n.group,
+      showLabel: g.nodes.length <= 20 || n.count / maxC > 0.3 || n.degree >= 4 || (ringOn && mine.has(n.id)),
+      tip: n.id + " · demandée dans " + n.count + " offres · métier : " + n.group + (mine.has(n.id) ? " · dans votre CV" : ""),
     }));
     const edges = g.edges.map((e) => ({ s: e.source, t: e.target, d: 190 - 110 * e.weight, width: 0.8 + 3 * e.weight }));
-    msg.textContent = "";
+    msg.textContent = cat ? "Offres du métier « " + cat + " » : " + g.total_jobs + "." : "";
     box.hidden = false;
-    legendRow($("g-skills-legend"), g.groups.map((n) => ({ color: gc[n], label: n })));
-    drawGraph(box, nodes, edges, "Réseau des compétences les plus demandées");
+    const items = g.groups.map((n) => ({ color: gc[n], label: n }));
+    if (ringOn && mine.size) items.unshift({ ring: "#4fd1a5", label: "Dans votre CV (contour vert)" });
+    legendRow($("g-skills-legend"), items);
+    $("g-find-list").replaceChildren(...g.nodes.map((n) => { const o = el("option"); o.value = n.id; return o; }));
+    skillGraph = drawGraph(box, nodes, edges, "Réseau des compétences les plus demandées",
+      { onSelect: showFiche, ring: ringOn ? mine : new Set(), file: "carte-competences" + (cat ? "-" + cat.split(" ")[0].toLowerCase() : "") + ".png" });
+    renderLearn(mine);
   } catch (e) {
     msg.textContent = "Impossible de charger le réseau : " + e.message;
     box.hidden = true;
   }
 }
 
-let skillGraphDrawn = "";
+function chip(text, id) {
+  const b = el("button", "gchip", text);
+  b.type = "button";
+  b.addEventListener("click", () => skillGraph && skillGraph.select(id));
+  return b;
+}
+
+// Fiche de la compétence cliquée : combien d'offres, métier, présence dans le CV, compétences liées, exemples d'offres.
+function showFiche(id) {
+  const box = $("g-fiche");
+  const n = id && skillData ? skillData.nodes.find((m) => m.id === id) : null;
+  $("g-wrap").classList.toggle("withfiche", Boolean(n));
+  if (!n) { box.hidden = true; box.replaceChildren(); return; }
+  const mine = mySkills();
+  const head = el("div", "fhead");
+  head.append(el("h4", "", n.id));
+  const x = el("button", "mclose", "×"); x.type = "button"; x.title = "Fermer la fiche"; x.setAttribute("aria-label", "Fermer la fiche");
+  x.addEventListener("click", () => skillGraph && skillGraph.select(null));
+  head.append(x);
+  const pct = skillData.total_jobs ? Math.round(100 * n.count / skillData.total_jobs) : 0;
+  const parts = [head,
+    el("p", "", "Demandée dans " + n.count + " offres sur " + skillData.total_jobs + " (" + pct + " %)."),
+    el("p", "", "Métier où elle est la plus fréquente : " + n.group + "."),
+  ];
+  if (mine.size) {
+    parts.push(el("p", mine.has(n.id) ? "ok" : "fmiss", mine.has(n.id) ? "✓ Présente dans votre CV."
+      : "Absente de votre CV : ajoutez-la seulement si vous la maîtrisez."));
+  } else {
+    parts.push(el("p", "msg", "Analysez votre CV (onglet « Mon CV ») pour savoir si vous l'avez."));
+  }
+  const liees = skillData.edges.filter((e) => e.source === n.id || e.target === n.id)
+    .sort((a, b) => b.together - a.together)
+    .map((e) => ({ id: e.source === n.id ? e.target : e.source, n: e.together }));
+  if (liees.length) {
+    parts.push(el("p", "flab", "Souvent demandée avec"));
+    const row = el("div", "gchips");
+    liees.forEach((l) => row.append(chip(l.id + " · " + l.n + " offres", l.id)));
+    parts.push(row);
+  }
+  if (n.titles && n.titles.length) {
+    parts.push(el("p", "flab", "Exemples de postes qui la demandent"));
+    const ul = el("ul");
+    n.titles.forEach((t) => ul.append(el("li", "", t)));
+    parts.push(ul);
+  }
+  box.replaceChildren(...parts);
+  box.hidden = false;
+}
+
+// Compétences les plus demandées (dans le métier choisi) que le CV n'affiche pas.
+function renderLearn(mine) {
+  const box = $("g-learn");
+  if (!mine.size || !skillData) { box.hidden = true; return; }
+  const manque = skillData.nodes.filter((n) => !mine.has(n.id)).slice(0, 8);
+  if (!manque.length) { box.hidden = true; return; }
+  const row = el("div", "gchips");
+  manque.forEach((n) => row.append(chip(n.id + " · " + n.count + " offres", n.id)));
+  box.replaceChildren(
+    el("p", "flab", "Les plus demandées que votre CV n'affiche pas"),
+    row,
+    el("p", "gnote", "Détectées avec le dictionnaire de compétences. Ajoutez-en une à votre CV seulement si vous la maîtrisez."));
+  box.hidden = false;
+}
+
+function findSkill() {
+  const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const q = norm($("g-find").value);
+  if (!q || !skillData) return;
+  const ids = skillData.nodes.map((n) => n.id);
+  const id = ids.find((s) => s === q) || ids.find((s) => s.startsWith(q)) || ids.find((s) => s.includes(q));
+  if (id) { skillGraph.select(id); $("g-skills-msg").textContent = ""; }
+  else $("g-skills-msg").textContent = "« " + $("g-find").value + " » n'est pas parmi les " + ids.length
+    + " compétences affichées : augmentez le nombre de compétences ou changez de métier.";
+}
+
 function renderGraphs() {
   renderMatchGraph();
-  if (skillGraphDrawn !== $("g-top").value) { skillGraphDrawn = $("g-top").value; renderSkillGraph(); }
+  const key = [$("g-top").value, $("g-cat").value, $("g-mine").checked, [...mySkills()].sort().join(",")].join("|");
+  if (key !== skillGraphKey) renderSkillGraph();
 }
 $("g-missing").addEventListener("change", renderMatchGraph);
-$("g-top").addEventListener("change", () => { skillGraphDrawn = $("g-top").value; renderSkillGraph(); });
+for (const id of ["g-top", "g-cat", "g-mine"]) $(id).addEventListener("change", renderSkillGraph);
+$("g-find").addEventListener("change", findSkill);
+$("g-find").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); findSkill(); } });
 
 showView("dash");
 loadStats();
