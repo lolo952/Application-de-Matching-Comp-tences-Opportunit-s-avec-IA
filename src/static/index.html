@@ -138,6 +138,10 @@ h2.page{font-family:var(--serif);font-weight:400;font-size:52px;margin:0 0 8px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;margin-bottom:28px}
 .filters label{display:block;margin-bottom:8px;color:var(--muted);font-size:13px}
 .two{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;margin-top:56px}
+.steps{list-style:none;counter-reset:st;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;column-gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.steps li::before{content:counter(st);grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(108,92,231,.18);color:var(--lav);font-weight:700}
+.steps b{font-size:16px}.steps span{color:var(--muted);font-size:14px}
 .donutwrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .legend{font-size:14px;color:var(--muted);display:grid;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px}
 .evrow{margin:12px 0}.evbar{height:10px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-top:6px}
@@ -345,6 +349,11 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
         <div class="sech"><h3>Les opportunités à explorer</h3><span id="dash-sub">Au Maroc</span></div>
         <div id="dash-last"></div>
         <div style="margin-top:22px" id="dash-more" hidden><button type="button" class="btn" id="dash-full">Voir la liste complète<svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+        <ol class="steps" id="dash-steps">
+          <li><b>Importez votre CV</b><span>PDF ou texte, puis « Analyser mon CV ». Pas de CV sous la main ? Essayez un profil exemple.</span></li>
+          <li><b>Vérifiez votre profil</b><span>Compétences, ville et contrats détectés : corrigez-les si besoin, puis lancez la recherche.</span></li>
+          <li><b>Explorez vos offres</b><span>Score expliqué, compétences qui manquent, questions à l'assistant et carte des compétences.</span></li>
+        </ol>
       </div>
     </div>
 
@@ -1235,6 +1244,7 @@ function renderDash() {
   }
   const last = state.jobs.slice(0, 3);
   $("dash-more").hidden = !hasSearch;
+  $("dash-steps").hidden = hasSearch;
   $("dash-sub").textContent = hasSearch ? "Vos meilleures offres" : "Au Maroc";
   if (hasSearch) {
     $("dash-last").replaceChildren(buildCards(last));
