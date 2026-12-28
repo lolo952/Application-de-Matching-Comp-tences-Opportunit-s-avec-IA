@@ -27,12 +27,12 @@ Profil -> /match -> filtre dur (ville ou mobilité, contrat) -> similarité sém
 | `src/categories.py` | Les 146 titres de poste rangés en 11 catégories de métier (étiquettes de l'équipe) |
 | `src/classifier.py` | Classifieur de CV par catégorie de métier (k plus proches voisins sur les embeddings des offres) |
 | `src/rag.py` | Assistant (RAG) : réponse à une question à partir des offres retrouvées, avec modèle de langage facultatif |
-| `src/06_eval_classification.py` | Évaluation du classifieur (offres et 14 CV d'exemple) |
+| `src/06_eval_classification.py` | Évaluation du classifieur (offres et 23 CV d'exemple) |
 | `src/api.py` | API FastAPI : `/analyze-cv`, `/classify-cv`, `/match`, `/ask`, `/stats`, `/health` et page web |
 | `src/static/index.html` | Interface web : tableau de bord, import du CV, résultats filtrables, favoris |
 | `src/02_baseline_match.py`, `src/03_make_annotation_sheet.py`, `src/05_hybrid_eval.py` | Matching de référence, feuille d'annotation, mesure du NDCG@5 |
 | `tests/` | Tests pytest (modèle d'IA remplacé par un faux : aucun téléchargement) |
-| `data/exemples_cv/` | 14 CV fictifs au format texte, à charger dans l'interface |
+| `data/exemples_cv/` | 23 CV fictifs au format texte, à charger dans l'interface |
 | `Dockerfile`, `docker-compose.yml` | Lancement en conteneur |
 
 ## Installation
@@ -95,9 +95,9 @@ La qualité du classement est mesurée avec le NDCG@5 sur 30 CV et 299 paires CV
 
 | Méthode | NDCG@5 |
 | --- | --- |
-| Score hybride (poids des compétences 0,1) | 0,693 |
+| Score hybride (poids des compétences 0,1) | 0,730 |
 | Similarité sémantique seule | 0,679 |
-| Compétences seules | 0,614 |
+| Compétences seules | 0,656 |
 | Classement aléatoire | 0,453 |
 
 Relever le seuil minimum de similarité au-dessus de 0,35 retire de bonnes offres (à 0,45, 16 CV sur 30 n'ont plus aucun résultat) : le seuil reste à 0,35.
@@ -124,11 +124,11 @@ Les tests couvrent l'extraction de compétences, l'analyse d'un CV, le filtre vi
 ## Limites connues
 
 - **Évaluation fragile** : les notes des 30 CV ont été attribuées par une IA, avec un seul annotateur, et non par des personnes. Elles doivent être validées par un humain avant de tirer des conclusions fermes. L'évaluation ne reclasse que les 10 offres candidates de chaque CV.
-- **Gain du score hybride faible** : 0,693 contre 0,679 pour la similarité seule.
-- **Dictionnaire de compétences limité** : environ 150 compétences, surtout informatiques. Pour un CV d'un autre domaine, le classement repose surtout sur le sens du texte. Certains mots courants (par exemple « formation ») peuvent être détectés à tort.
-- **CV en texte uniquement** : les fichiers PDF ne sont pas pris en charge. La ville est détectée parmi 10 villes du jeu de données, et les contrats sont à cocher à la main.
+- **Gain du score hybride modeste** : 0,730 contre 0,679 pour la similarité seule, mesuré sur les mêmes 299 paires notées par une IA.
+- **Dictionnaire de compétences incomplet** : environ 160 compétences, élargi aux métiers hors informatique (santé, droit, génie civil, logistique, finance, design…), mais pas à tous les métiers. Certains mots courants (par exemple « formation ») peuvent être détectés à tort.
+- **CV PDF scannés non lus** : un PDF est lu seulement s'il contient du texte (un PDF scanné, qui n'est qu'une image, est refusé). La ville est détectée parmi 10 villes du jeu de données, et les contrats sont à cocher à la main.
 - **Offres fixes** : environ 957 offres issues d'un jeu de données, sans mise à jour ni dates de clôture.
 - **Latence non mesurée** : la durée d'une requête n'a pas été chronométrée.
-- **Classification non évaluée à ce jour** : les 11 catégories sont déduites des titres, et le score du classifieur doit être mesuré avec `src/06_eval_classification.py` avant d'être cité. Un CV hors des 11 métiers sera quand même rangé dans la catégorie la plus proche.
-- **Assistant limité** : sans modèle de langage, les réponses sont des phrases types construites à partir des offres, et les offres viennent d'un jeu de données fixe (salaires et descriptions non vérifiés). Avec un modèle de langage, la qualité dépend du modèle choisi.
+- **Classification testée sur peu de CV** : exactitude de 0,811 par offre (k = 15) et 21 CV d'exemple sur 23 bien classés (`src/06_eval_classification.py`). Un CV hors des 11 métiers sera quand même rangé dans la catégorie la plus proche.
+- **Assistant limité aux offres** : sans modèle de langage, il répond avec des phrases types en français et, pour une question libre, avec les phrases des offres les plus proches de la question ; si aucune n'est assez proche, il le dit. Il ne répond pas aux questions sans rapport avec les offres. Les extraits restent en anglais, et les offres viennent d'un jeu de données fixe (salaires et descriptions non vérifiés). La qualité de ses réponses n'a pas été mesurée.
 - Aide à la décision uniquement : le score indique une proximité de profil, pas une chance d'embauche.
