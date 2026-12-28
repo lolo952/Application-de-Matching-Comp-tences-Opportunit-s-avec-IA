@@ -73,7 +73,7 @@ SKILLS = {
     "pharmacie": ["pharmacie", "pharmaceutical", "pharmacology", "pharmacologie"],
     "hygiene dentaire": ["dental hygiene", "hygiene dentaire", "soins dentaires", "dental care"],
     "kinesitherapie": ["physical therapy", "physiotherapy", "kinesitherapie", "reeducation", "rehabilitation"],
-    "psychologie": ["psychologie", "psychology", "counseling", "accompagnement psychologique"],
+    "psychologie": ["psychologie", "psychology", "accompagnement psychologique"],  # pas "counseling" : aussi le conseil juridique
     "pediatrie": ["pediatrics", "pediatrie"], "premiers secours": ["first aid", "premiers secours", "cpr"],
     "veterinaire": ["veterinary", "veterinaire", "animal care"],
     "travail social": ["social work", "travail social", "case management", "accompagnement social"],
