@@ -24,9 +24,9 @@ EVALUATION = {
     "nb_cv": 30,
     "nb_paires": 299,
     "ndcg": {
-        "Score hybride (alpha 0,1)": 0.693,
+        "Score hybride (alpha 0,1)": 0.728,
         "Similarité sémantique seule": 0.679,
-        "Compétences seules": 0.614,
+        "Compétences seules": 0.656,
         "Classement aléatoire": 0.453,
     },
 }
