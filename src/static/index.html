@@ -341,7 +341,11 @@ pre.rawjson{background:var(--bg);border:1px solid var(--line);border-radius:12px
         </div>
         <div class="samples">Un profil exemple
           <div><button type="button" class="chip" data-sample="web">Développeuse web <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
-          <button type="button" class="chip" data-sample="data">Data analyst <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
+          <button type="button" class="chip" data-sample="data">Data analyst <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="sante">Infirmière <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="droit">Juriste <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="compta">Comptable <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button>
+          <button type="button" class="chip" data-sample="logistique">Logisticien <svg class="i" viewBox="0 0 24 24" data-ic="arrow"></svg></button></div>
         </div>
       </div>
 
@@ -573,6 +577,10 @@ async function checkApi() {
 const SAMPLES = {
   web: "Développeuse web basée à Rabat, 3 ans d'expérience. Je conçois des applications avec Python, Django, JavaScript, React, HTML, CSS et SQL. J'utilise Git et Docker au quotidien et je travaille en méthode agile.",
   data: "Data analyst à Casablanca. Analyse de données avec Python, SQL, Excel et Power BI. Statistiques, machine learning avec scikit-learn, tableaux de bord et reporting pour la direction commerciale.",
+  sante: "Infirmière diplômée à Meknès, 4 ans d'expérience en service de médecine et aux urgences. Soins infirmiers, soins aux patients, premiers secours, pédiatrie, suivi des dossiers patients et travail en équipe.",
+  droit: "Juriste d'entreprise à Rabat, 5 ans d'expérience. Droit des affaires, droit du travail, rédaction de contrats, recherche juridique, conformité et suivi des contentieux.",
+  compta: "Comptable à Fès, 5 ans d'expérience en comptabilité générale, paie et gestion financière. Fiscalité, facturation, budget, reporting et analyse financière avec Excel et Sage.",
+  logistique: "Responsable logistique à Tanger, 7 ans d'expérience en entrepôt. Gestion des stocks, supply chain, achats, transport logistique, planification et prévision de la demande, ERP et Excel.",
 };
 document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
   $("cvtext").value = SAMPLES[b.dataset.sample];
